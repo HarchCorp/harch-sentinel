@@ -49,6 +49,14 @@ def _write_limitations(data_dir: str, limitations: list[str]) -> None:
         json.dump({"limitations": limitations}, f, ensure_ascii=False, indent=1)
 
 
+def _existing_total(data_dir: str) -> int:
+    """Records already published in the committed snapshot."""
+    recs = os.path.join(data_dir, "records")
+    if not os.path.isdir(recs):
+        return 0
+    return sum(1 for n in os.listdir(recs) if n.endswith(".json"))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="sentinel")
     ap.add_argument("command", choices=["run", "validate"])
@@ -67,6 +75,19 @@ def main(argv=None) -> int:
     print("== Harch Sentinel pipeline ==")
     records, limitations = _ingest_all(DATA)
     _write_limitations(DATA, limitations)
+
+    # regression guard: a total outage of the 5 external sources (network,
+    # egress blocks, upstream redesigns) must fail loudly instead of
+    # quietly publishing an observatory-only day. Partial outages are
+    # honest limitations and do NOT block publishing.
+    external = sum(1 for r in records
+                   if r.provenance.name != "harch-observatory")
+    if external == 0 and _existing_total(DATA) > 0:
+        print("ABORTED: every external source failed while a snapshot "
+              "already exists — publishing a cold day is refused; see "
+              "data/limitations.json")
+        return 1
+
     records = normalize(records)
     print(f"  normalized -> {len(records)} unique records")
 
