@@ -1,0 +1,82 @@
+{
+  "collection": "Morocco Cyber Observatory — publicly documented incidents",
+  "curated": "2026-12-04",
+  "note": "Only incidents documented by credible press or research. No attribution beyond what sources state. Officials' responses are included when reported.",
+  "items": [
+    {
+      "rec_id": "OBS-MA-010",
+      "rtype": "development",
+      "title": "April 2025: CNSS data leak — Morocco's social security agency investigates",
+      "summary": "In April 2025, Morocco's Caisse Nationale de Sécurité Sociale (CNSS) suffered a data breach with documents posted on Telegram, in what Euronews called an unprecedented cyberattack against the agency; the agency said it was investigating and did not attribute the attack. Press reporting tied the action to Algerian-linked actors in the context of regional tensions; the agency itself made no attribution. Reported by Dark Reading (2025-04-14) and Euronews (2025-04-10); the incident was also picked up in CERT-level highlights (INCIBE-CERT, Spain).",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://www.darkreading.com/threat-intelligence/morocco-investigates-social-security-agency-data-leak",
+        "published": "2025-04-14",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "corroborated",
+      "corroboration": [
+        {
+          "name": "euronews",
+          "url": "https://www.euronews.com/2025/04/10/hackers-breach-moroccos-social-security-database-in-unprecedented-cyberattack",
+          "published": "2025-04-10",
+          "note": "Independent international outlet"
+        },
+        {
+          "name": "incibe-cert",
+          "url": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/data-leak-moroccan-institutions-increases-political-tensions-algeria",
+          "published": "2025-04-11",
+          "note": "Spanish national CERT (INCIBE) cybersecurity highlights"
+        }
+      ],
+      "tags": ["morocco", "incident", "data-leak", "cnss", "2025"],
+      "region": ["MA"],
+      "references": [
+        "https://www.darkreading.com/threat-intelligence/morocco-investigates-social-security-agency-data-leak",
+        "https://www.euronews.com/2025/04/10/hackers-breach-moroccos-social-security-database-in-unprecedented-cyberattack"
+      ],
+      "basis": [],
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from corroborated press"}]
+    },
+    {
+      "rec_id": "OBS-MA-011",
+      "rtype": "development",
+      "title": "August 2026: claimed leak of data on ~70,000 Moroccan security and intelligence personnel",
+      "summary": "On 24 August 2026, the hacker group Jabaroot — which presents itself as supporting Algeria — published on Telegram data claimed to concern 70,000 members of Morocco's security and intelligence services. RFI reported the leak as judged 'at least in part authentic'; Le Monde and L'Express covered the publication. Moroccan officials (as reported by regional press) denied a full breach, saying old files were mixed in. Harch Sentinel records the event as documented (publication + press coverage) while noting that the completeness and provenance of the data remain disputed. No attribution beyond the claiming group is asserted.",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://www.rfi.fr/fr/afrique/20260827-maroc-les-donn%C3%A9es-de-70-000-agents-de-la-police-et-du-renseignement-publi%C3%A9es-apr%C3%A8s-une-nouvelle-cyberattaque",
+        "published": "2026-08-27",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "corroborated",
+      "corroboration": [
+        {
+          "name": "lemonde",
+          "url": "https://www.lemonde.fr/afrique/article/2026/08/26/au-maroc-les-hackeurs-du-groupe-jabaroot-publient-les-noms-de-70-000-agents-des-services-de-securite-et-de-renseignement_6757367_3212.html",
+          "published": "2026-08-26",
+          "note": "Independent national daily"
+        },
+        {
+          "name": "lexpress",
+          "url": "https://www.lexpress.fr/monde/afrique/maroc-cette-fuite-de-donnees-massive-qui-expose-des-agents-du-renseignement-2OX3DKONSZHAXIJ4GWMO6ZYRWQ",
+          "published": "2026-08-27",
+          "note": "Independent national daily"
+        }
+      ],
+      "tags": ["morocco", "incident", "data-leak", "jabaroot", "2026"],
+      "region": ["MA"],
+      "references": [
+        "https://www.rfi.fr/fr/afrique/20260827-maroc-les-donn%C3%A9es-de-70-000-agents-de-la-police-et-du-renseignement-publi%C3%A9s-apr%C3%A8s-une-nouvelle-cyberattaque",
+        "https://www.lemonde.fr/afrique/article/2026/08/26/au-maroc-les-hackeurs-du-groupe-jabaroot-publient-les-noms-de-70-000-agents-des-services-de-securite-et-de-renseignement_6757367_3212.html"
+      ],
+      "basis": [],
+      "review_note": "Data completeness and origin disputed (officials cited in regional press denied a full breach); recorded as a documented publication event, not as a confirmed full compromise.",
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from corroborated press"}]
+    }
+  ]
+}

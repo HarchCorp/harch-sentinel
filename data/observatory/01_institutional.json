@@ -1,0 +1,127 @@
+{
+  "collection": "Morocco Cyber Observatory — institutional framework",
+  "curated": "2026-12-04",
+  "note": "Every fact was verified against the cited public source at collection time.",
+  "items": [
+    {
+      "rec_id": "OBS-MA-001",
+      "rtype": "development",
+      "title": "DGSSI: Morocco's national cybersecurity authority, strategy horizon 2030",
+      "summary": "As of December 2026, the Direction Générale de la Sécurité des Systèmes d'Information (DGSSI) operates as Morocco's national cybersecurity authority. Its public mandate includes the 'Stratégie Nationale de Cybersécurité à l'horizon 2030', the DNSSI directive, security referentials and the regulation of sensitive information systems of vital-infrastructure operators (IIV).",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://www.dgssi.gov.ma/",
+        "published": "2026-12-04",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "source-confirmed",
+      "tags": ["morocco", "institution", "dgssi", "strategy"],
+      "region": ["MA"],
+      "references": ["https://www.dgssi.gov.ma/", "https://www.dgssi.gov.ma/fr/presentation"],
+      "basis": [],
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from verified public source"}]
+    },
+    {
+      "rec_id": "OBS-MA-002",
+      "rtype": "development",
+      "title": "maCERT: Morocco's national CERT operates under DGSSI",
+      "summary": "The maCERT (Moroccan Computer Emergency Response Team) is Morocco's center for cyber-watch, detection and incident response. Its managing directorate is one of DGSSI's four directorates; contact macert@dgssi.gov.ma. DGSSI event pages document maCERT participation in FIRST and APCERT/OIC-CERT exercises. (Verified December 2026.)",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://www.dgssi.gov.ma/fr/macert",
+        "published": "2026-12-04",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "source-confirmed",
+      "tags": ["morocco", "institution", "cert", "macert"],
+      "region": ["MA"],
+      "references": ["https://www.dgssi.gov.ma/fr/macert"],
+      "basis": [],
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from verified public source"}]
+    },
+    {
+      "rec_id": "OBS-MA-003",
+      "rtype": "development",
+      "title": "Law 05-20: Morocco's cybersecurity law (dahir 1-20-69, 25 July 2020)",
+      "summary": "Loi n° 05-20 relative à la cybersécurité, promulgated by dahir n° 1-20-69 of 25 July 2020, covers the security and resilience of information systems of state administrations, territorial collectivities, public entities and vital infrastructures holding sensitive systems. Article 12 requires that any outsourcing of a sensitive information system be contracted under Moroccan law with protection, auditability and reversibility commitments, security requirements and service levels; operators maintain a risk-analysis-based list of sensitive systems transmitted to the national authority.",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://www.dgssi.gov.ma/sites/default/files/legislative/brochure/2023-03/loi%2005-20.pdf",
+        "published": "2020-07-25",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "source-confirmed",
+      "tags": ["morocco", "regulation", "law-05-20", "iiv", "outsourcing"],
+      "region": ["MA"],
+      "references": [
+        "https://www.dgssi.gov.ma/sites/default/files/legislative/brochure/2023-03/loi%2005-20.pdf",
+        "https://www.dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires"
+      ],
+      "basis": [],
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from official text"}]
+    },
+    {
+      "rec_id": "OBS-MA-004",
+      "rtype": "development",
+      "title": "Cloud decree 2-24-921: qualification regime for cloud providers serving vital entities",
+      "summary": "Décret n° 2-24-921 of 22 October 2024, published in the Bulletin Officiel on 20 February 2025, governs the use of cloud service providers by entities and vital infrastructures holding sensitive information systems under Law 05-20. It establishes a qualification framework (referential) for cloud providers — a compliance milestone for regulated Moroccan estates and for providers serving them.",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://www.dgssi.gov.ma/fr/actualites/publication-au-bulletin-officiel-du-decret-ndeg-2-24-921-relatif-aux",
+        "published": "2025-02-20",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "corroborated",
+      "corroboration": [
+        {
+          "name": "anrt-ma",
+          "url": "https://www.anrt.ma/sites/default/files/2025-03/D%C3%A9cret%202.24.921-%20Prestataires%20Cloud-FR.pdf",
+          "published": "2025-02-20",
+          "note": "Official decree text hosted by ANRT (distinct institution)"
+        },
+        {
+          "name": "digitalpolicyalert",
+          "url": "https://digitalpolicyalert.org/event/24605-adopted-decree-on-cloud-services-usage-by-vital-entities-no-2-24-921",
+          "published": "",
+          "note": "Independent policy tracker"
+        }
+      ],
+      "tags": ["morocco", "regulation", "cloud", "decree", "iiv"],
+      "region": ["MA"],
+      "references": [
+        "https://www.dgssi.gov.ma/fr/actualites/publication-au-bulletin-officiel-du-decret-ndeg-2-24-921-relatif-aux",
+        "https://www.anrt.ma/sites/default/files/2025-03/D%C3%A9cret%202.24.921-%20Prestataires%20Cloud-FR.pdf"
+      ],
+      "basis": [],
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from official sources"}]
+    },
+    {
+      "rec_id": "OBS-MA-005",
+      "rtype": "development",
+      "title": "Law 09-08 and the CNDP: Morocco's personal-data protection framework (2009)",
+      "summary": "Loi n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, of 18 February 2009, created the CNDP (Commission Nationale de Contrôle de la Protection des Données à Caractère Personnel). It sets security obligations for the processing of personal data that Moroccan organizations must actually meet — the data-protection counterpart to Law 05-20's system-security regime.",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://www.cndp.ma/loi-09-08/",
+        "published": "2009-02-18",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "source-confirmed",
+      "tags": ["morocco", "regulation", "data-protection", "cndp"],
+      "region": ["MA"],
+      "references": ["https://www.cndp.ma/loi-09-08/", "https://www.cndp.ma/qui-sommes-nous/"],
+      "basis": [],
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from official source"}]
+    }
+  ]
+}

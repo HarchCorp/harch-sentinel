@@ -1,0 +1,84 @@
+{
+  "register_version": "2026-12-04",
+  "attribution": "Harch Sentinel aggregates and analyzes openly licensed public sources. Every record carries its source, license and retrieval timestamp.",
+  "sources": [
+    {
+      "id": "cisa-kev",
+      "name": "CISA Known Exploited Vulnerabilities Catalog",
+      "publisher": "Cybersecurity and Infrastructure Security Agency (USA)",
+      "what": "Curated catalog of CVEs with confirmed exploitation in the wild; drives US federal remediation deadlines.",
+      "ingest": "Official mirror repo cisagov/kev-data (raw JSON), synced within minutes of cisa.gov",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "license_id": "cc0-1.0",
+      "license": "CC0 1.0 (public domain) — stated in the mirror repository README",
+      "license_url": "https://github.com/CISAGov/kev-data",
+      "frequency": "updated as exploitation is confirmed (near-daily)",
+      "reliability": "A — primary national authority"
+    },
+    {
+      "id": "nvd",
+      "name": "NVD — National Vulnerability Database (CVE API 2.0)",
+      "publisher": "National Institute of Standards and Technology (USA)",
+      "what": "Authoritative CVE descriptions, CVSS metrics, affected products and references.",
+      "ingest": "CVE API 2.0, 7-day window, HIGH and CRITICAL severity partitions",
+      "url": "https://nvd.nist.gov",
+      "license_id": "usgov-pd",
+      "license": "Public domain (17 U.S.C. §105). Requested notice: 'This product uses data from the NVD API but is not endorsed or certified by the NVD.'",
+      "license_url": "https://nvd.nist.gov/developers/start-here",
+      "frequency": "continuous",
+      "reliability": "A — primary standards body"
+    },
+    {
+      "id": "cert-fr",
+      "name": "CERT-FR (ANSSI)",
+      "publisher": "Agence nationale de la sécurité des systèmes d'information (France)",
+      "what": "National CERT alerts (ALERTE) and advisories (AVIS) — the most regionally relevant state-CERT stream for francophone North Africa.",
+      "ingest": "RSS feed (40 most recent items)",
+      "url": "https://www.cert.cyber.gouv.fr/",
+      "license_id": "etalab-2.0",
+      "license": "Licence ouverte Etalab 2.0 (site terms), unless third-party IP is noted",
+      "license_url": "https://www.cert.cyber.gouv.fr/",
+      "frequency": "several items per week",
+      "reliability": "A — primary national authority"
+    },
+    {
+      "id": "dgssi-ma",
+      "name": "DGSSI Maroc — Bulletins de sécurité",
+      "publisher": "Direction Générale de la Sécurité des Systèmes d'Information (Morocco)",
+      "what": "Official security bulletins of Morocco's national cybersecurity authority; maCERT operates under DGSSI.",
+      "ingest": "Bulletins archive page, most recent 25 items",
+      "url": "https://www.dgssi.gov.ma/fr/bulletins/",
+      "license_id": "dgssi-terms",
+      "license": "Public institutional site — bibliographic indexing (title, link, date) with attribution; full text remains at the source",
+      "license_url": "https://www.dgssi.gov.ma/",
+      "frequency": "near-daily",
+      "reliability": "A — primary national authority"
+    },
+    {
+      "id": "cisco-talos",
+      "name": "Cisco Talos Research Blog",
+      "publisher": "Cisco Talos",
+      "what": "Threat research publications (malware, vulnerability disclosures, actor tracking).",
+      "ingest": "RSS feed — bibliographic line only (title/link/date); article bodies are copyrighted and never republished",
+      "url": "https://blog.talosintelligence.com/",
+      "license_id": "link-only",
+      "license": "Copyright Cisco — link-and-attribution indexing only",
+      "license_url": "https://blog.talosintelligence.com/",
+      "frequency": "several posts per week",
+      "reliability": "B — established vendor research lab"
+    },
+    {
+      "id": "harch-observatory",
+      "name": "Harch Sentinel Research — Morocco Cyber Observatory",
+      "publisher": "Harch Sentinel",
+      "what": "Curated developments from verified public sources (official texts, credible press). Every item is hand-verified and classified per the provenance model.",
+      "ingest": "authored in data/observatory/, validated by the pipeline",
+      "url": "https://sentinel.harchsecurity.tech/observatory/",
+      "license_id": "harch-research",
+      "license": "© Harch Security — attribution required",
+      "license_url": "https://sentinel.harchsecurity.tech/methodology/",
+      "frequency": "as verified facts warrant",
+      "reliability": "editorial — each item carries its own source rating"
+    }
+  ]
+}

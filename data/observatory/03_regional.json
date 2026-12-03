@@ -1,0 +1,48 @@
+{
+  "collection": "Morocco Cyber Observatory — regional context (North Africa)",
+  "curated": "2026-12-04",
+  "note": "Regional baseline for comparison. Items are included at the classification their evidence supports — including honest 'unverified' when the official source could not be reached.",
+  "items": [
+    {
+      "rec_id": "OBS-NA-001",
+      "rtype": "development",
+      "title": "Egypt: EG-CERT publishes national advisories at egcert.eg",
+      "summary": "Egypt's national Computer Emergency Readiness Team (EG-CERT) maintains a public site with security alerts and advisories, providing a regional reference point for advisory monitoring alongside DGSSI (Morocco) and CERT-FR. (Verified December 2026.)",
+      "summary_origin": "source",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://egcert.eg/",
+        "published": "2026-12-03",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "source-confirmed",
+      "tags": ["egypt", "cert", "regional"],
+      "region": ["EG"],
+      "references": ["https://egcert.eg/"],
+      "basis": [],
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated from verified public source"}]
+    },
+    {
+      "rec_id": "OBS-NA-002",
+      "rtype": "development",
+      "title": "Tunisia: national cybersecurity agency ANSI — official site unreachable at collection (research gap)",
+      "summary": "Tunisia's Agence Nationale de la Sécurité Informatique (ANSI), created in 2004, is the country's designated cybersecurity authority. At collection time (December 2026), its official site (ansi.tn) could not be reached — no A record resolved — and institutional details could only be corroborated through secondary sources. This is recorded as a research gap: North-African monitoring would benefit from a verified, reachable Tunisian national advisory stream.",
+      "summary_origin": "derived",
+      "provenance": {
+        "name": "harch-observatory",
+        "url": "https://fr.wikipedia.org/wiki/Agence_nationale_de_la_s%C3%A9curit%C3%A9_des_syst%C3%A8mes_d%27information",
+        "published": "2026-12-03",
+        "retrieved_at": "2026-12-04T00:00:00Z",
+        "license_id": "harch-research"
+      },
+      "classification": "unverified",
+      "tags": ["tunisia", "cert", "regional", "research-gap"],
+      "region": ["TN"],
+      "references": ["https://fr.wikipedia.org/wiki/Agence_nationale_de_la_s%C3%A9curit%C3%A9_des_syst%C3%A8mes_d%27information"],
+      "basis": [],
+      "review_note": "Official ANSI site unreachable at collection (NXDOMAIN / no A record); secondary source only. Pending: verify via Tunisian official channels before any factual use.",
+      "history": [{"ts": "2026-12-04T00:00:00Z", "action": "curated as documented research gap"}]
+    }
+  ]
+}
