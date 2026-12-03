@@ -1,0 +1,103 @@
+"""Committed data snapshot integrity — scripts/validate_data.py as a gate.
+
+The search index (data/index.json), the record files (data/records/) and
+the counts (data/stats.json) are written by different code paths; if they
+diverge, the site serves dead search links (the exact class of the 1 855
+dead links fixed in 789e064). These tests make the divergence a CI
+failure.
+"""
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+
+import validate_data  # noqa: E402
+
+
+def _record(rid, **kw):
+    d = {
+        "rec_id": rid, "rtype": "advisory", "title": f"Record {rid}",
+        "summary": "A valid record.", "classification": "source-confirmed",
+        "summary_origin": "source", "corroboration": [], "tags": [],
+        "cve": None, "cvss": None, "cvss_version": None, "cvss_vector": None,
+        "exploited": False, "kev_date_added": None, "kev_due": None,
+        "ransomware_use": None, "products": [], "remediation": None,
+        "references": ["https://example.com/a"], "region": [],
+        "priority": 15, "priority_reasons": ["published 2 day(s) ago"],
+        "basis": [], "review_note": None, "history": [],
+        "provenance": {
+            "name": "cert-fr", "url": "https://www.cert.cyber.gouv.fr/x",
+            "published": "2026-12-01", "retrieved_at": "2026-12-04T00:00:00Z",
+            "license_id": "etalab-2.0"},
+    }
+    d.update(kw)
+    return d
+
+
+def test_validator_passes_on_committed_snapshot():
+    """The real committed snapshot must be consistent (skipped if absent)."""
+    recs_dir = os.path.join(REPO, "data", "records")
+    if not os.path.isdir(recs_dir) or not os.listdir(recs_dir):
+        import pytest
+        pytest.skip("no data snapshot yet — run the pipeline first")
+    rc = subprocess.run(
+        [sys.executable, os.path.join(REPO, "scripts", "validate_data.py")],
+        capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+
+
+def test_validator_catches_divergence(tmp_path):
+    """Orphan record file + dangling index entry + wrong stats must all be
+    reported."""
+    recs = tmp_path / "records"
+    recs.mkdir()
+    (recs / "A.json").write_text(json.dumps(_record("A")), encoding="utf-8")
+    (recs / "ORPHAN.json").write_text(
+        json.dumps(_record("ORPHAN")), encoding="utf-8")  # not in index
+
+    index = [{"id": "A", "t": "Record A", "k": "advisory",
+              "c": "source-confirmed", "p": 15, "b": "WATCH",
+              "d": "2026-12-01", "s": "cert-fr", "e": False, "cv": None,
+              "rg": [], "u": "/advisories/"},
+             {"id": "DANGLING", "t": "ghost", "k": "advisory",
+              "c": "source-confirmed", "p": 15, "b": "WATCH",
+              "d": "2026-12-01", "s": "cert-fr", "e": False, "cv": None,
+              "rg": [], "u": "/advisories/"}]  # no file
+    idx_path = str(tmp_path / "index.json")
+    with open(idx_path, "w", encoding="utf-8") as f:
+        json.dump(index, f)
+    stats_path = str(tmp_path / "stats.json")
+    with open(stats_path, "w", encoding="utf-8") as f:
+        json.dump({"total": 999}, f)
+
+    records, errors = validate_data.validate_records_dir(str(recs))
+    assert not errors
+    errors += validate_data.validate_index(records, index, idx_path)
+    errors += validate_data.validate_stats(records, len(index), stats_path)
+
+    joined = "\n".join(errors)
+    assert "ORPHAN" in joined          # file not in index
+    assert "DANGLING" in joined        # index entry without a file
+    assert "STATS total=999" in joined  # counts must match reality
+
+
+def test_validator_catches_schema_drift(tmp_path):
+    recs = tmp_path / "records"
+    recs.mkdir()
+    bad = _record("B", unknown_field="x")
+    bad.pop("priority")                 # missing required field
+    (recs / "B.json").write_text(json.dumps(bad), encoding="utf-8")
+
+    vocab = _record("C")                # passes the field-set check…
+    vocab["classification"] = "probably-fine"  # …but outside the vocabulary
+    (recs / "C.json").write_text(json.dumps(vocab), encoding="utf-8")
+
+    records, errors = validate_data.validate_records_dir(str(recs))
+    joined = "\n".join(errors)
+    assert "SCHEMA B" in joined
+    assert "VOCAB C" in joined
+    assert set(records) == {"B", "C"}  # both parse; the error list carries the drift

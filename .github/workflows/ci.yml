@@ -14,6 +14,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,6 +22,8 @@ jobs:
           python-version: "3.12"
       - name: Install pipeline
         run: cd pipeline && pip install -e ".[test]"
+      - name: Validate committed data snapshot (records ↔ index ↔ stats)
+        run: python3 scripts/validate_data.py
       - name: Run test suite (unit + adapters + validation + build integrity)
         run: python -m pytest tests/ -q
       - name: Production build from committed data snapshot
@@ -36,6 +39,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write

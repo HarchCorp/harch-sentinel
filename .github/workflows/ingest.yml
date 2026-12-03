@@ -1,7 +1,7 @@
 # Harch Sentinel — scheduled intelligence collection.
 # Runs the ingestion pipeline daily, re-publishes the data snapshot and
 # commits the result with a GPG signature (the repo's signing rule:
-# every commit signed as Vitalcheffe — ADR-S007).
+# every commit signed as Vitalcheffe — ADR-S003).
 name: ingest
 on:
   schedule:
@@ -14,6 +14,7 @@ permissions:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,13 +25,19 @@ jobs:
           python-version: "3.12"
 
       - name: Install pipeline
-        run: cd pipeline && pip install -e .
+        run: cd pipeline && pip install -e ".[test]"
 
       - name: Run ingestion + validation + publish
         run: python3 -m sentinel.cli run
 
       - name: Rebuild site from new snapshot
         run: python3 site/build.py
+
+      - name: Validate refreshed snapshot (records ↔ index ↔ stats)
+        run: python3 scripts/validate_data.py
+
+      - name: Run test suite before pushing
+        run: python -m pytest tests/ -q
 
       - name: Import signing key
         env:
@@ -51,9 +58,9 @@ jobs:
           SIGN_ARGS=""
           if [ -n "$GPG_PRIVATE_KEY" ]; then SIGN_ARGS="-S"; fi
           NOW=$(date -u +"%Y-%m-%d %H:%M UTC")
-          if [ -n "$(git status --porcelain data site)" ]; then
+          if [ -n "$(git status --porcelain data)" ]; then
             git add data
-            git commit $SIGN_ARGS -m "data(pipeline): scheduled ingestion — $NOW"
+            git commit $SIGN_ARGS -m "data(pipeline) : ingestion planifiée — $NOW"
             git push
           else
             echo "no data changes — nothing to commit"

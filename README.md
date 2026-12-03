@@ -36,7 +36,8 @@
 | Scoring | deterministic, decomposable priority | `pipeline/sentinel/scoring.py` |
 | Store | SQLite working memory + JSON published truth | `pipeline/sentinel/store.py` → `data/records/` |
 | Site | static generator, own design system "Vigie" | `site/build.py` → `dist/` |
-| Tests | 36 checks: adapters, scoring, validation, build integrity | `tests/` |
+| Tests | 44 checks: adapters, scoring, validation, publish continuity, build integrity | `tests/` |
+| Data validation | committed snapshot gate: records ↔ index ↔ stats | `scripts/validate_data.py` |
 
 Decisions are recorded in [docs/adr/](docs/adr/) (S001–S004). Editorial
 rules: [docs/EDITORIAL_STANDARDS.md](docs/EDITORIAL_STANDARDS.md).
@@ -55,13 +56,14 @@ the site itself (`/methodology/`).
 cd pipeline && pip install -e ".[test]"
 python3 -m sentinel.cli run      # full cycle: ingest → validate → publish
 python3 site/build.py            # render dist/ from the snapshot
-python3 -m pytest tests/ -q      # 36 tests
+python3 scripts/validate_data.py # gate: records ↔ index ↔ stats
+python3 -m pytest tests/ -q      # 44 tests
 ```
 
 ## Automation
 
-- **CI** (`.github/workflows/ci.yml`): tests + deterministic-build check
-  on every push/PR.
+- **CI** (`.github/workflows/ci.yml`): data snapshot validation + tests +
+  deterministic-build check on every push/PR.
 - **Daily ingestion** (`.github/workflows/ingest.yml`): 06:30 UTC, commits
   the refreshed snapshot **GPG-signed as Vitalcheffe** (ADR-S003).
 - **Deploy**: GitHub Pages on every push to `main` (production:
