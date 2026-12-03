@@ -1,0 +1,29 @@
+# Harch Sentinel — CI: tests + build integrity on every push and PR.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pipeline
+        run: cd pipeline && pip install -e ".[test]"
+      - name: Run test suite (unit + adapters + validation + build integrity)
+        run: python -m pytest tests/ -q
+      - name: Production build from committed data snapshot
+        run: python3 site/build.py
+      - name: Build is deterministic (rebuild, compare)
+        run: |
+          cp -r dist /tmp/dist1
+          python3 site/build.py
+          diff -r /tmp/dist1 dist && echo "deterministic OK"

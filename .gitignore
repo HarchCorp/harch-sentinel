@@ -1,0 +1,19 @@
+# Harch Sentinel — local artifacts
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# build output (rebuilt by Vercel / CI)
+dist/
+
+# working store (published truth is data/records/*.json)
+pipeline/intel.db
+*.db
+
+# never
+.env
+.env.*
+node_modules/
+.DS_Store

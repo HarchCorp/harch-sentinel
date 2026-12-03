@@ -1,0 +1,60 @@
+# Harch Sentinel — scheduled intelligence collection.
+# Runs the ingestion pipeline daily, re-publishes the data snapshot and
+# commits the result with a GPG signature (the repo's signing rule:
+# every commit signed as Vitalcheffe — ADR-S007).
+name: ingest
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 06:30 UTC daily
+  workflow_dispatch: {}     # manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pipeline
+        run: cd pipeline && pip install -e .
+
+      - name: Run ingestion + validation + publish
+        run: python3 -m sentinel.cli run
+
+      - name: Rebuild site from new snapshot
+        run: python3 site/build.py
+
+      - name: Import signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        if: env.GPG_PRIVATE_KEY != ''
+        run: |
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          KEYID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec/{print $5; exit}')
+          git config --global user.signingkey "$KEYID"
+
+      - name: Commit and push (signed)
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          git config --global user.name "Vitalcheffe"
+          git config --global user.email "amineharchelkorane5@gmail.com"
+          git config --global commit.gpgsign true
+          SIGN_ARGS=""
+          if [ -n "$GPG_PRIVATE_KEY" ]; then SIGN_ARGS="-S"; fi
+          NOW=$(date -u +"%Y-%m-%d %H:%M UTC")
+          if [ -n "$(git status --porcelain data site)" ]; then
+            git add data
+            git commit $SIGN_ARGS -m "data(pipeline): scheduled ingestion — $NOW"
+            git push
+          else
+            echo "no data changes — nothing to commit"
+          fi
