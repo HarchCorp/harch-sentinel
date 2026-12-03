@@ -1,4 +1,7 @@
-# Harch Sentinel — CI: tests + build integrity on every push and PR.
+# Harch Sentinel — CI: tests + build integrity + production deploy.
+# Production today: GitHub Pages (https://harchcorp.github.io/harch-sentinel/).
+# Upgrade path: Vercel + custom domain sentinel.harchsecurity.tech (see
+# docs/DEPLOYMENT.md) — the same build, with BASE_PATH unset.
 name: ci
 on:
   push:
@@ -27,3 +30,32 @@ jobs:
           cp -r dist /tmp/dist1
           python3 site/build.py
           diff -r /tmp/dist1 dist && echo "deterministic OK"
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build for Pages subpath
+        env:
+          BASE_PATH: /harch-sentinel
+          SITE_ORIGIN: https://harchcorp.github.io/harch-sentinel
+        run: python3 site/build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

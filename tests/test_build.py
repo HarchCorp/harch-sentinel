@@ -104,3 +104,38 @@ def test_methodology_mentions_limitations(built):
         os.path.join(REPO, "data", "limitations.json")) else {"limitations": []}
     for l in lim.get("limitations", []):
         assert l[:40] in meth  # every limitation is shown honestly
+
+
+def test_base_path_build(tmp_path, monkeypatch):
+    """A subpath deployment (GitHub Pages) prefixes every internal URL."""
+    if not glob.glob(os.path.join(REPO, "data", "records", "*.json")):
+        pytest.skip("no data snapshot yet — run the pipeline first")
+    import build
+    monkeypatch.setattr(build, "BASE", "/harch-sentinel")
+    monkeypatch.setattr(build, "ORIGIN",
+                        "https://harchcorp.github.io/harch-sentinel")
+    monkeypatch.setattr(build, "OUT", str(tmp_path))
+    build.main()
+
+    home = open(os.path.join(tmp_path, "index.html"), encoding="utf-8").read()
+    assert 'href="/harch-sentinel/vulnerabilities/"' in home
+    assert 'href="/harch-sentinel/assets/main.css"' in home
+    assert 'href="/assets/' not in home          # no un-prefixed asset link
+    assert 'src="/harch-sentinel/assets/app.js"' in home
+
+    advis = open(os.path.join(tmp_path, "advisories", "index.html"),
+                 encoding="utf-8").read()
+    assert 'href="/harch-sentinel/advisories/"' in advis
+
+    page404 = open(os.path.join(tmp_path, "404.html"), encoding="utf-8").read()
+    assert 'href="/harch-sentinel/"' in page404
+
+    css = open(os.path.join(tmp_path, "assets", "main.css"), encoding="utf-8").read()
+    assert "url('/harch-sentinel/assets/fonts/" in css
+
+    sitemap = open(os.path.join(tmp_path, "sitemap.xml"), encoding="utf-8").read()
+    assert "https://harchcorp.github.io/harch-sentinel/vulnerabilities/" in sitemap
+
+    search = open(os.path.join(tmp_path, "search", "index.html"),
+                  encoding="utf-8").read()
+    assert '"u":"/harch-sentinel/' in search or '"u": "/harch-sentinel/' in search

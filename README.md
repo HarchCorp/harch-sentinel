@@ -6,7 +6,8 @@
 > the international threat landscape** — with a hard rule: **nothing is
 > invented, every claim is traceable to its source**.
 
-**Target:** https://sentinel.harchsecurity.tech
+**Live:** https://harchcorp.github.io/harch-sentinel/ ·
+**Target domain:** https://sentinel.harchsecurity.tech
 
 ## What it is
 
@@ -35,7 +36,7 @@
 | Scoring | deterministic, decomposable priority | `pipeline/sentinel/scoring.py` |
 | Store | SQLite working memory + JSON published truth | `pipeline/sentinel/store.py` → `data/records/` |
 | Site | static generator, own design system "Vigie" | `site/build.py` → `dist/` |
-| Tests | 35 checks: adapters, scoring, validation, build integrity | `tests/` |
+| Tests | 36 checks: adapters, scoring, validation, build integrity | `tests/` |
 
 Decisions are recorded in [docs/adr/](docs/adr/) (S001–S004). Editorial
 rules: [docs/EDITORIAL_STANDARDS.md](docs/EDITORIAL_STANDARDS.md).
@@ -54,7 +55,7 @@ the site itself (`/methodology/`).
 cd pipeline && pip install -e ".[test]"
 python3 -m sentinel.cli run      # full cycle: ingest → validate → publish
 python3 site/build.py            # render dist/ from the snapshot
-python3 -m pytest tests/ -q      # 35 tests
+python3 -m pytest tests/ -q      # 36 tests
 ```
 
 ## Automation
@@ -63,7 +64,10 @@ python3 -m pytest tests/ -q      # 35 tests
   on every push/PR.
 - **Daily ingestion** (`.github/workflows/ingest.yml`): 06:30 UTC, commits
   the refreshed snapshot **GPG-signed as Vitalcheffe** (ADR-S003).
-- **Deploy**: Vercel on push to main (`vercel.json`).
+- **Deploy**: GitHub Pages on every push to `main` (production:
+  https://harchcorp.github.io/harch-sentinel/) — the build takes
+  `BASE_PATH` so the same code also serves the Vercel custom domain
+  root later (`docs/DEPLOYMENT.md`).
 
 ## Sources & licensing
 

@@ -21,8 +21,17 @@ REPO = os.path.dirname(HERE)
 DATA = os.path.join(REPO, "data")
 OUT = os.path.join(REPO, "dist")
 
-ORIGIN = "https://sentinel.harchsecurity.tech"
+# Deployment base path / origin are configurable so one build can serve a
+# root domain (Vercel custom domain) or a GitHub Pages project subpath:
+#   BASE_PATH=/harch-sentinel SITE_ORIGIN=https://harchcorp.github.io/harch-sentinel
+BASE = os.environ.get("BASE_PATH", "").rstrip("/")
+ORIGIN = os.environ.get("SITE_ORIGIN", "https://sentinel.harchsecurity.tech").rstrip("/")
 EDITION = dt.date.today().isoformat()
+
+
+def u(path: str) -> str:
+    """Prefix a root-absolute path with the deployment base ("" by default)."""
+    return BASE + path
 
 # ------------------------------------------------------------------ io
 
@@ -98,7 +107,8 @@ def md_lite(text: str) -> str:
         s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
         s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)",
                    r'<a href="\2" rel="noopener">\1</a>', s)
-        s = re.sub(r"\[([^\]]+)\]\((/[^)]+)\)", r'<a href="\2/">\1</a>', s)
+        s = re.sub(r"\[([^\]]+)\]\((/[^)]+)\)",
+                   '<a href="' + BASE + '\\2/">\\1</a>', s)
         return s
 
     for ln in lines:
@@ -173,7 +183,7 @@ def src_name(rec):
 
 def layout(title, body, active="/", extra_head=""):
     nav = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>'
+        f'<a href="{u(href)}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>'
         for href, label in NAV)
     stats = load_json(os.path.join(DATA, "stats.json")) if os.path.exists(
         os.path.join(DATA, "stats.json")) else {}
@@ -184,8 +194,8 @@ def layout(title, body, active="/", extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="Harch Sentinel — cyber threat intelligence with traceable sources: vulnerability intelligence, advisories, Morocco Cyber Observatory and research reports.">
-<link rel="alternate" type="application/rss+xml" title="Harch Sentinel feed" href="/feed.xml">
-<link rel="stylesheet" href="/assets/main.css">
+<link rel="alternate" type="application/rss+xml" title="Harch Sentinel feed" href="{u("/feed.xml")}">
+<link rel="stylesheet" href="{u("/assets/main.css")}">
 {extra_head}
 </head>
 <body>
@@ -218,27 +228,27 @@ timestamps and explicit confidence classification. Nothing is invented.</p>
 certified by the NVD. CISA KEV data: CC0. CERT-FR content: Etalab 2.0.</p>
 </div>
 <div><h4>Intelligence</h4><ul>
-<li><a href="/vulnerabilities/">Vulnerabilities</a></li>
-<li><a href="/advisories/">Advisories</a></li>
-<li><a href="/observatory/">Morocco Observatory</a></li>
-<li><a href="/reports/">Reports</a></li>
+<li><a href="{u("/vulnerabilities/")}">Vulnerabilities</a></li>
+<li><a href="{u("/advisories/")}">Advisories</a></li>
+<li><a href="{u("/observatory/")}">Morocco Observatory</a></li>
+<li><a href="{u("/reports/")}">Reports</a></li>
 </ul></div>
 <div><h4>Standards</h4><ul>
-<li><a href="/sources/">Source register</a></li>
-<li><a href="/methodology/">Methodology</a></li>
-<li><a href="/search/">Search</a></li>
+<li><a href="{u("/sources/")}">Source register</a></li>
+<li><a href="{u("/methodology/")}">Methodology</a></li>
+<li><a href="{u("/search/")}">Search</a></li>
 </ul></div>
 <div><h4>Organization</h4><ul>
-<li><a href="/about/">About &amp; contact</a></li>
+<li><a href="{u("/about/")}">About &amp; contact</a></li>
 <li><a href="https://harchsecurity.tech">Harch Security</a></li>
-<li><a href="/feed.xml">RSS feed</a></li>
+<li><a href="{u("/feed.xml")}">RSS feed</a></li>
 </ul></div>
 </div></footer>
 <div class="legalbar"><div class="container">
 <span>© {dt.date.today().year} HARCH SECURITY — HARCH SENTINEL RESEARCH</span>
 <span>DEFENSIVE RESEARCH ONLY · PUBLIC SOURCES ONLY</span>
 </div></div>
-<script src="/assets/app.js"></script>
+<script src="{u("/assets/app.js")}"></script>
 </body>
 </html>"""
 
@@ -287,7 +297,7 @@ def page_index(recs, reports):
 
     watch_items = "".join(
         f'<li><span class="wp-id">{esc(r["rec_id"])}</span>'
-        f'<a href="/vulnerabilities/{r["rec_id"]}/">{_clip(r["title"].split(" — ", 1)[-1])}</a>'
+        f'<a href="{u("/vulnerabilities/" + r["rec_id"] + "/")}">{_clip(r["title"].split(" — ", 1)[-1])}</a>'
         f'<span class="chip {BUCKET_CHIP.get(r.get("_bucket", "WATCH"), "watch")}">{r["priority"]}</span></li>'
         for r in top[:5])
     latest_kev = sorted([r for r in recs if r.get("exploited") and r.get("kev_date_added")],
@@ -296,8 +306,8 @@ def page_index(recs, reports):
 
     top_rows = "".join(
         f'<tr data-kev="{int(r["exploited"])}">'
-        f'<td class="num"><a href="/vulnerabilities/{r["rec_id"]}/">{esc(r["rec_id"])}</a></td>'
-        f'<td class="cell-title"><a href="/vulnerabilities/{r["rec_id"]}/">{esc(r["title"][:110])}</a>'
+        f'<td class="num"><a href="{u("/vulnerabilities/" + r["rec_id"] + "/")}">{esc(r["rec_id"])}</a></td>'
+        f'<td class="cell-title"><a href="{u("/vulnerabilities/" + r["rec_id"] + "/")}">{esc(r["title"][:110])}</a>'
         f'<span class="sub">{esc(", ".join(r.get("products", [])[:3]) or src_name(r))}</span></td>'
         f'<td>{"<b>" + format(r["cvss"], "g") + "</b>" if r.get("cvss") is not None else "—"}</td>'
         f'<td><span class="chip {BUCKET_CHIP.get(r.get("_bucket", "WATCH"), "watch")}">'
@@ -317,7 +327,7 @@ def page_index(recs, reports):
         f'<div class="card"><div class="card-top">'
         f'<span class="chip {CLASS_CHIP.get(r["classification"], "")}">{esc(r["classification"])}</span>'
         f'<span class="card-meta">{esc(r["provenance"]["published"])}</span></div>'
-        f'<h3><a href="/observatory/">{esc(r["title"][:90])}</a></h3>'
+        f'<h3><a href="{u("/observatory/")}">{esc(r["title"][:90])}</a></h3>'
         f'<p>{esc(r["summary"][:170])}…</p></div>'
         for r in obs)
 
@@ -330,7 +340,7 @@ def page_index(recs, reports):
             f'<div class="cards"><div class="card">'
             f'<div class="card-top"><span class="chip">{esc(rp["fm"].get("id", "REPORT"))}</span>'
             f'<span class="card-meta">{esc(rp["fm"].get("date", ""))}</span></div>'
-            f'<h3><a href="/reports/{rp["slug"]}/">{esc(rp["fm"].get("title", rp["slug"]))}</a></h3>'
+            f'<h3><a href="{u("/reports/" + rp["slug"] + "/")}">{esc(rp["fm"].get("title", rp["slug"]))}</a></h3>'
             f'<p>{esc(rp["fm"].get("summary", ""))}</p>'
             f'<div class="card-meta">Reviewed: {esc(rp["fm"].get("review", ""))}</div></div></div>')
 
@@ -357,16 +367,16 @@ classifies and ranks it with a transparent methodology.</p></div>
          "Ranked by the documented scoring model: exploitation evidence, severity, recency, remediation guidance. Every score decomposes into its reasons on the record page.",
          f'<table class="grid"><thead><tr><th>ID</th><th>Vulnerability</th><th>CVSS</th><th>Priority</th><th class="hide-sm">Published</th></tr></thead>'
          f"<tbody>{top_rows}</tbody></table>"
-         f'<p style="margin-top:14px"><a class="btn" href="/vulnerabilities/">All vulnerability intelligence →</a></p>')}
+         f'<p style="margin-top:14px"><a class="btn" href="{u("/vulnerabilities/")}">All vulnerability intelligence →</a></p>')}
 {section("ADVISORY STREAM", "Latest national advisories",
          "CERT-FR (ANSSI) and DGSSI Maroc — the two most regionally relevant national CERT streams.",
          f'<table class="grid"><thead><tr><th>Ref</th><th>Advisory</th><th>Class</th><th class="hide-sm">Date</th></tr></thead>'
          f"<tbody>{advis_rows}</tbody></table>"
-         f'<p style="margin-top:14px"><a class="btn" href="/advisories/">All advisories →</a></p>', alt=True)}
+         f'<p style="margin-top:14px"><a class="btn" href="{u("/advisories/")}">All advisories →</a></p>', alt=True)}
 {section("MOROCCO CYBER OBSERVATORY", "Documented developments in Morocco",
          "Institutional, regulatory and incident developments — only what public sources document, with explicit confidence labels.",
          f'<div class="cards">{obs_cards}</div>'
-         f'<p style="margin-top:14px"><a class="btn" href="/observatory/">Enter the observatory →</a></p>')}
+         f'<p style="margin-top:14px"><a class="btn" href="{u("/observatory/")}">Enter the observatory →</a></p>')}
 {report_html}"""
     return layout("Harch Sentinel — Cyber Threat Intelligence & Research", body, "/")
 
@@ -376,10 +386,10 @@ def page_vulns(recs):
                    key=lambda r: (-r["priority"], r["provenance"]["published"]))
     def _vuln_row(r):
         detail = r.get("_detail")
-        id_cell = (f'<td class="num"><a href="/vulnerabilities/{r["rec_id"]}/">'
+        id_cell = (f'<td class="num"><a href="{u("/vulnerabilities/" + r["rec_id"] + "/")}">'
                    f'{esc(r["rec_id"])}</a></td>') if detail else \
                   (f'<td class="num">{esc(r["rec_id"])}</td>')
-        title_link = (f'<a href="/vulnerabilities/{r["rec_id"]}/">'
+        title_link = (f'<a href="{u("/vulnerabilities/" + r["rec_id"] + "/")}">'
                       f'{esc(r["title"][:120])}</a>') if detail else \
                      (f'<a href="{esc(r["provenance"]["url"])}" rel="noopener">'
                       f'{esc(r["title"][:120])}</a>')
@@ -453,7 +463,7 @@ def page_vuln_detail(rec):
 <div class="section" style="border-top:none">
 <h3 style="font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px">References</h3>
 <ul class="prose" style="margin-left:18px">{refs or "<li>—</li>"}</ul>
-<p style="margin-top:18px"><a class="btn" href="/vulnerabilities/">← All vulnerabilities</a></p>
+<p style="margin-top:18px"><a class="btn" href="{u("/vulnerabilities/")}">← All vulnerabilities</a></p>
 </div>
 </div></section>"""
     return layout(f"{r['rec_id']} — Harch Sentinel", body, "/vulnerabilities/")
@@ -547,7 +557,7 @@ def page_reports(reports):
         f'<div class="card"><div class="card-top">'
         f'<span class="chip">{esc(rp["fm"].get("id", "REPORT"))}</span>'
         f'<span class="card-meta">{esc(rp["fm"].get("date", ""))}</span></div>'
-        f'<h3><a href="/reports/{rp["slug"]}/">{esc(rp["fm"].get("title", rp["slug"]))}</a></h3>'
+        f'<h3><a href="{u("/reports/" + rp["slug"] + "/")}">{esc(rp["fm"].get("title", rp["slug"]))}</a></h3>'
         f'<p>{esc(rp["fm"].get("summary", ""))}</p>'
         f'<div class="card-meta">Author: {esc(rp["fm"].get("author", ""))} · Review: {esc(rp["fm"].get("review", ""))}</div></div>'
         for rp in reports)
@@ -574,7 +584,7 @@ review signoff: {esc(fm.get("review", ""))} · classification of record: {esc(fm
 <div class="prose">
 {rp["body_html"]}
 </div>
-<p style="margin-top:26px"><a class="btn" href="/reports/">← All reports</a></p>
+<p style="margin-top:26px"><a class="btn" href="{u("/reports/")}">← All reports</a></p>
 </div>
 </div></section>"""
     return layout(f"{fm.get('title', rp['slug'])} — Harch Sentinel", body, "/reports/")
@@ -687,7 +697,15 @@ General: <a href="https://harchsecurity.tech/en/contact">harchsecurity.tech</a>.
 
 def page_search():
     idx_path = os.path.join(DATA, "index.json")
-    idx = open(idx_path, encoding="utf-8").read() if os.path.exists(idx_path) else "[]"
+    if os.path.exists(idx_path):
+        idx_items = json.load(open(idx_path, encoding="utf-8"))
+        for it in idx_items:
+            if str(it.get("u", "")).startswith("/"):
+                it["u"] = BASE + it["u"]
+        idx = json.dumps(idx_items, ensure_ascii=False,
+                         separators=(",", ":")).replace("</", "<\\/")
+    else:
+        idx = "[]"
     body = f"""
 <section><div class="container">
 <div class="section-head"><p class="kicker">SEARCH</p>
@@ -700,14 +718,14 @@ observatory items and publications. Client-side, instant, no tracking.</p></div>
 <script type="application/json" id="sentinel-index">{idx}</script>
 </div></section>"""
     return layout("Search — Harch Sentinel", body, "/search/",
-                  extra_head="<script defer src=\"/assets/app.js\"></script>")
+                  extra_head=f"<script defer src=\"{u('/assets/app.js')}\"></script>")
 
 
 def page_404():
-    body = """<section><div class="container" style="padding:80px 22px">
+    body = f"""<section><div class="container" style="padding:80px 22px">
 <h1 style="font-family:var(--serif);font-size:44px">404 — signal lost</h1>
 <p style="margin-top:14px;color:var(--ink-soft)">The page you requested does not exist.</p>
-<p style="margin-top:18px"><a class="btn solid" href="/">Back to the overview</a></p>
+<p style="margin-top:18px"><a class="btn solid" href="{u("/")}">Back to the overview</a></p>
 </div></section>"""
     return layout("404 — Harch Sentinel", body)
 
@@ -747,7 +765,7 @@ def build_sitemap(recs, reports):
     urls += [f"/reports/{rp['slug']}/" for rp in reports]
     today = dt.date.today().isoformat()
     body = "".join(
-        f"<url><loc>{ORIGIN}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+        f"<url><loc>{ORIGIN}{p}</loc><lastmod>{today}</lastmod></url>" for p in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>')
 
@@ -808,7 +826,7 @@ def main():
   font-family: '{fam}';
   font-style: normal;
   font-weight: {w};
-  src: url('/assets/fonts/{fname}.woff2') format('woff2');
+  src: url('{BASE}/assets/fonts/{fname}.woff2') format('woff2');
 }}"""
         for fam, w, fname in [
             ("Source Serif 4", "500", "SourceSerif4-500-normal"),
