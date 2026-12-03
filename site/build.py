@@ -194,6 +194,7 @@ def layout(title, body, active="/", extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="Harch Sentinel — cyber threat intelligence with traceable sources: vulnerability intelligence, advisories, Morocco Cyber Observatory and research reports.">
+<link rel="icon" type="image/svg+xml" href="{u("/assets/favicon.svg")}">
 <link rel="alternate" type="application/rss+xml" title="Harch Sentinel feed" href="{u("/feed.xml")}">
 <link rel="stylesheet" href="{u("/assets/main.css")}">
 {extra_head}
@@ -781,8 +782,8 @@ def main():
                         "ELEVATED" if r["priority"] >= 40 else "WATCH")
     vulns = sorted([r for r in recs if r["rtype"] == "vulnerability"],
                    key=lambda r: (-r["priority"], r["provenance"]["published"]))
-    for r in vulns[:40]:
-        r["_detail"] = True  # detail pages for the priority top-40
+    for r in vulns:
+        r["_detail"] = True  # every vulnerability gets a full provenance page
 
     register = load_json(os.path.join(DATA, "sources.json"))
     lim_path = os.path.join(DATA, "limitations.json")
@@ -817,6 +818,8 @@ def main():
                     os.path.join(dst, "main.css"))
     shutil.copyfile(os.path.join(HERE, "design", "app.js"),
                     os.path.join(dst, "app.js"))
+    shutil.copyfile(os.path.join(HERE, "design", "favicon.svg"),
+                    os.path.join(dst, "favicon.svg"))
     fdir = os.path.join(dst, "fonts")
     os.makedirs(fdir, exist_ok=True)
     for f in glob.glob(os.path.join(HERE, "design", "fonts", "*.woff2")):

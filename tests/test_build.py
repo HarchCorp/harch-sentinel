@@ -38,7 +38,7 @@ def test_pages_exist(built):
                  "sources/index.html", "methodology/index.html",
                  "about/index.html", "search/index.html", "404.html",
                  "feed.xml", "sitemap.xml", "robots.txt",
-                 "assets/main.css", "assets/app.js"]:
+                 "assets/main.css", "assets/app.js", "assets/favicon.svg"]:
         assert os.path.exists(os.path.join(built, page)), page
     assert glob.glob(os.path.join(built, "assets", "fonts", "*.woff2"))
 
@@ -84,13 +84,14 @@ def test_counts_consistent_with_data(built):
     assert len(idx) == stats["total"]
 
 
-def test_detail_pages_match_top_records(built):
+def test_vulnerability_detail_pages_complete(built):
+    """Every vulnerability record has a detail page — no 404 from search."""
     recs = []
     for p in glob.glob(os.path.join(REPO, "data", "records", "*.json")):
         recs.append(json.load(open(p, encoding="utf-8")))
     vulns = sorted([r for r in recs if r["rtype"] == "vulnerability"],
                    key=lambda r: -r["priority"])
-    expected = min(40, len(vulns))
+    expected = len(vulns)
     found = len(glob.glob(os.path.join(built, "vulnerabilities", "CVE-*")))
     assert found == expected
 
