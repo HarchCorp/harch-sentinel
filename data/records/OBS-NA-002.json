@@ -1,0 +1,55 @@
+{
+ "basis": [],
+ "classification": "unverified",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated as documented research gap",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 25,
+ "priority_reasons": [
+  "published 0 day(s) ago",
+  "documented regional relevance: TN"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2026-12-03",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://fr.wikipedia.org/wiki/Agence_nationale_de_la_s%C3%A9curit%C3%A9_des_syst%C3%A8mes_d%27information"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-NA-002",
+ "references": [
+  "https://fr.wikipedia.org/wiki/Agence_nationale_de_la_s%C3%A9curit%C3%A9_des_syst%C3%A8mes_d%27information"
+ ],
+ "region": [
+  "TN"
+ ],
+ "remediation": null,
+ "review_note": "Official ANSI site unreachable at collection (NXDOMAIN / no A record); secondary source only. Pending: verify via Tunisian official channels before any factual use.",
+ "rtype": "development",
+ "summary": "Tunisia's Agence Nationale de la Sécurité Informatique (ANSI), created in 2004, is the country's designated cybersecurity authority. At collection time (December 2026), its official site (ansi.tn) could not be reached — no A record resolved — and institutional details could only be corroborated through secondary sources. This is recorded as a research gap: North-African monitoring would benefit from a verified, reachable Tunisian national advisory stream.",
+ "summary_origin": "derived",
+ "tags": [
+  "tunisia",
+  "cert",
+  "regional",
+  "research-gap"
+ ],
+ "title": "Tunisia: national cybersecurity agency ANSI — official site unreachable at collection (research gap)"
+}

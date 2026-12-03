@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 5,
+ "priority_reasons": [
+  "published 52 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-10-12",
+  "retrieved_at": "2026-12-03T19:53:35Z",
+  "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-012/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-ALE-012",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-012/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Le CERT-FR a connaissance de nombreuses compromissions des controleurs à distance d'installation de réfrigération Danfoss série AK-SM, AK-SC ainsi que Copeland xweb et Dixell xweb. De manière générale l'exposition d'une interface de gestion sur Internet est contraire aux bonnes pratiques.",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "alert",
+  "france"
+ ],
+ "title": "Incident de sécurité ciblant les contrôleurs à distance des installations de réfrigération (12 octobre 2026)"
+}

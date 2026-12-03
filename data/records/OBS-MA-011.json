@@ -1,0 +1,69 @@
+{
+ "basis": [],
+ "classification": "corroborated",
+ "corroboration": [
+  {
+   "name": "lemonde",
+   "note": "Independent national daily",
+   "published": "2026-08-26",
+   "url": "https://www.lemonde.fr/afrique/article/2026/08/26/au-maroc-les-hackeurs-du-groupe-jabaroot-publient-les-noms-de-70-000-agents-des-services-de-securite-et-de-renseignement_6757367_3212.html"
+  },
+  {
+   "name": "lexpress",
+   "note": "Independent national daily",
+   "published": "2026-08-27",
+   "url": "https://www.lexpress.fr/monde/afrique/maroc-cette-fuite-de-donnees-massive-qui-expose-des-agents-du-renseignement-2OX3DKONSZHAXIJ4GWMO6ZYRWQ"
+  }
+ ],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated from corroborated press",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2026-08-27",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://www.rfi.fr/fr/afrique/20260827-maroc-les-donn%C3%A9es-de-70-000-agents-de-la-police-et-du-renseignement-publi%C3%A9es-apr%C3%A8s-une-nouvelle-cyberattaque"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-MA-011",
+ "references": [
+  "https://www.rfi.fr/fr/afrique/20260827-maroc-les-donn%C3%A9es-de-70-000-agents-de-la-police-et-du-renseignement-publi%C3%A9s-apr%C3%A8s-une-nouvelle-cyberattaque",
+  "https://www.lemonde.fr/afrique/article/2026/08/26/au-maroc-les-hackeurs-du-groupe-jabaroot-publient-les-noms-de-70-000-agents-des-services-de-securite-et-de-renseignement_6757367_3212.html"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": "Data completeness and origin disputed (officials cited in regional press denied a full breach); recorded as a documented publication event, not as a confirmed full compromise.",
+ "rtype": "development",
+ "summary": "On 24 August 2026, the hacker group Jabaroot — which presents itself as supporting Algeria — published on Telegram data claimed to concern 70,000 members of Morocco's security and intelligence services. RFI reported the leak as judged 'at least in part authentic'; Le Monde and L'Express covered the publication. Moroccan officials (as reported by regional press) denied a full breach, saying old files were mixed in. Harch Sentinel records the event as documented (publication + press coverage) while noting that the completeness and provenance of the data remain disputed. No attribution beyond the claiming group is asserted.",
+ "summary_origin": "source",
+ "tags": [
+  "morocco",
+  "incident",
+  "data-leak",
+  "jabaroot",
+  "2026"
+ ],
+ "title": "August 2026: claimed leak of data on ~70,000 Moroccan security and intelligence personnel"
+}

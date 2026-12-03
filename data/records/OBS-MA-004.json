@@ -1,0 +1,69 @@
+{
+ "basis": [],
+ "classification": "corroborated",
+ "corroboration": [
+  {
+   "name": "anrt-ma",
+   "note": "Official decree text hosted by ANRT (distinct institution)",
+   "published": "2025-02-20",
+   "url": "https://www.anrt.ma/sites/default/files/2025-03/D%C3%A9cret%202.24.921-%20Prestataires%20Cloud-FR.pdf"
+  },
+  {
+   "name": "digitalpolicyalert",
+   "note": "Independent policy tracker",
+   "published": "",
+   "url": "https://digitalpolicyalert.org/event/24605-adopted-decree-on-cloud-services-usage-by-vital-entities-no-2-24-921"
+  }
+ ],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated from official sources",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2025-02-20",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://www.dgssi.gov.ma/fr/actualites/publication-au-bulletin-officiel-du-decret-ndeg-2-24-921-relatif-aux"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-MA-004",
+ "references": [
+  "https://www.dgssi.gov.ma/fr/actualites/publication-au-bulletin-officiel-du-decret-ndeg-2-24-921-relatif-aux",
+  "https://www.anrt.ma/sites/default/files/2025-03/D%C3%A9cret%202.24.921-%20Prestataires%20Cloud-FR.pdf"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "development",
+ "summary": "Décret n° 2-24-921 of 22 October 2024, published in the Bulletin Officiel on 20 February 2025, governs the use of cloud service providers by entities and vital infrastructures holding sensitive information systems under Law 05-20. It establishes a qualification framework (referential) for cloud providers — a compliance milestone for regulated Moroccan estates and for providers serving them.",
+ "summary_origin": "source",
+ "tags": [
+  "morocco",
+  "regulation",
+  "cloud",
+  "decree",
+  "iiv"
+ ],
+ "title": "Cloud decree 2-24-921: qualification regime for cloud providers serving vital entities"
+}

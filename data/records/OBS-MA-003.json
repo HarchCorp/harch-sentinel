@@ -1,0 +1,56 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated from official text",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2020-07-25",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://www.dgssi.gov.ma/sites/default/files/legislative/brochure/2023-03/loi%2005-20.pdf"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-MA-003",
+ "references": [
+  "https://www.dgssi.gov.ma/sites/default/files/legislative/brochure/2023-03/loi%2005-20.pdf",
+  "https://www.dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "development",
+ "summary": "Loi n° 05-20 relative à la cybersécurité, promulgated by dahir n° 1-20-69 of 25 July 2020, covers the security and resilience of information systems of state administrations, territorial collectivities, public entities and vital infrastructures holding sensitive systems. Article 12 requires that any outsourcing of a sensitive information system be contracted under Moroccan law with protection, auditability and reversibility commitments, security requirements and service levels; operators maintain a risk-analysis-based list of sensitive systems transmitted to the national authority.",
+ "summary_origin": "source",
+ "tags": [
+  "morocco",
+  "regulation",
+  "law-05-20",
+  "iiv",
+  "outsourcing"
+ ],
+ "title": "Law 05-20: Morocco's cybersecurity law (dahir 1-20-69, 25 July 2020)"
+}

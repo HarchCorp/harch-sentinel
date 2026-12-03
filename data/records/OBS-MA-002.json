@@ -1,0 +1,54 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated from verified public source",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2026-12-04",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://www.dgssi.gov.ma/fr/macert"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-MA-002",
+ "references": [
+  "https://www.dgssi.gov.ma/fr/macert"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "development",
+ "summary": "The maCERT (Moroccan Computer Emergency Response Team) is Morocco's center for cyber-watch, detection and incident response. Its managing directorate is one of DGSSI's four directorates; contact macert@dgssi.gov.ma. DGSSI event pages document maCERT participation in FIRST and APCERT/OIC-CERT exercises. (Verified December 2026.)",
+ "summary_origin": "source",
+ "tags": [
+  "morocco",
+  "institution",
+  "cert",
+  "macert"
+ ],
+ "title": "maCERT: Morocco's national CERT operates under DGSSI"
+}

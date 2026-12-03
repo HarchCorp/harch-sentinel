@@ -1,0 +1,55 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated from official source",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2009-02-18",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://www.cndp.ma/loi-09-08/"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-MA-005",
+ "references": [
+  "https://www.cndp.ma/loi-09-08/",
+  "https://www.cndp.ma/qui-sommes-nous/"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "development",
+ "summary": "Loi n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, of 18 February 2009, created the CNDP (Commission Nationale de Contrôle de la Protection des Données à Caractère Personnel). It sets security obligations for the processing of personal data that Moroccan organizations must actually meet — the data-protection counterpart to Law 05-20's system-security regime.",
+ "summary_origin": "source",
+ "tags": [
+  "morocco",
+  "regulation",
+  "data-protection",
+  "cndp"
+ ],
+ "title": "Law 09-08 and the CNDP: Morocco's personal-data protection framework (2009)"
+}

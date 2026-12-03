@@ -1,0 +1,69 @@
+{
+ "basis": [],
+ "classification": "corroborated",
+ "corroboration": [
+  {
+   "name": "euronews",
+   "note": "Independent international outlet",
+   "published": "2025-04-10",
+   "url": "https://www.euronews.com/2025/04/10/hackers-breach-moroccos-social-security-database-in-unprecedented-cyberattack"
+  },
+  {
+   "name": "incibe-cert",
+   "note": "Spanish national CERT (INCIBE) cybersecurity highlights",
+   "published": "2025-04-11",
+   "url": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/data-leak-moroccan-institutions-increases-political-tensions-algeria"
+  }
+ ],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated from corroborated press",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2025-04-14",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://www.darkreading.com/threat-intelligence/morocco-investigates-social-security-agency-data-leak"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-MA-010",
+ "references": [
+  "https://www.darkreading.com/threat-intelligence/morocco-investigates-social-security-agency-data-leak",
+  "https://www.euronews.com/2025/04/10/hackers-breach-moroccos-social-security-database-in-unprecedented-cyberattack"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "development",
+ "summary": "In April 2025, Morocco's Caisse Nationale de Sécurité Sociale (CNSS) suffered a data breach with documents posted on Telegram, in what Euronews called an unprecedented cyberattack against the agency; the agency said it was investigating and did not attribute the attack. Press reporting tied the action to Algerian-linked actors in the context of regional tensions; the agency itself made no attribution. Reported by Dark Reading (2025-04-14) and Euronews (2025-04-10); the incident was also picked up in CERT-level highlights (INCIBE-CERT, Spain).",
+ "summary_origin": "source",
+ "tags": [
+  "morocco",
+  "incident",
+  "data-leak",
+  "cnss",
+  "2025"
+ ],
+ "title": "April 2025: CNSS data leak — Morocco's social security agency investigates"
+}

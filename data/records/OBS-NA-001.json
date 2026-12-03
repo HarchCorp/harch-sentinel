@@ -1,0 +1,54 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "curated from verified public source",
+   "ts": "2026-12-04T00:00:00Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-03T19:53:37Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 25,
+ "priority_reasons": [
+  "published 0 day(s) ago",
+  "documented regional relevance: EG"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "harch-research",
+  "name": "harch-observatory",
+  "published": "2026-12-03",
+  "retrieved_at": "2026-12-04T00:00:00Z",
+  "url": "https://egcert.eg/"
+ },
+ "ransomware_use": null,
+ "rec_id": "OBS-NA-001",
+ "references": [
+  "https://egcert.eg/"
+ ],
+ "region": [
+  "EG"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "development",
+ "summary": "Egypt's national Computer Emergency Readiness Team (EG-CERT) maintains a public site with security alerts and advisories, providing a regional reference point for advisory monitoring alongside DGSSI (Morocco) and CERT-FR. (Verified December 2026.)",
+ "summary_origin": "source",
+ "tags": [
+  "egypt",
+  "cert",
+  "regional"
+ ],
+ "title": "Egypt: EG-CERT publishes national advisories at egcert.eg"
+}
