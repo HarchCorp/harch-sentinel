@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   ingest:
+    outputs:
+      pushed: ${{ steps.data_commit.outputs.pushed }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,6 +51,7 @@ jobs:
           git config --global user.signingkey "$KEYID"
 
       - name: Commit and push (signed)
+        id: data_commit
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
         run: |
@@ -62,6 +65,44 @@ jobs:
             git add data
             git commit $SIGN_ARGS -m "data(pipeline) : ingestion planifiée — $NOW"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "no data changes — nothing to commit"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           fi
+
+  deploy-pages:
+    name: Deploy fresh data to GitHub Pages
+    # The data commit is pushed with GITHUB_TOKEN, which does NOT trigger
+    # the ci workflow (GitHub prevents recursive runs) — without this job
+    # every daily ingest left the published site one data-generation stale
+    # until some other push happened to redeploy it.
+    needs: ingest
+    if: needs.ingest.outputs.pushed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4        # the just-pushed data commit
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build for Pages subpath
+        env:
+          BASE_PATH: /harch-sentinel
+          SITE_ORIGIN: https://harchcorp.github.io/harch-sentinel
+        run: python3 site/build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
