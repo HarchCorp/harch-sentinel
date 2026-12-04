@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-04T20:19:57Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 15,
+ "priority_reasons": [
+  "published 2 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-02",
+  "retrieved_at": "2026-12-04T20:19:55Z",
+  "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1657/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-AVI-1657",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1657/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "De multiples vulnérabilités ont été découvertes dans Mattermost Server. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié par l'éditeur.",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "advisory",
+  "france"
+ ],
+ "title": "Multiples vulnérabilités dans Mattermost Server (02 décembre 2026)"
+}
