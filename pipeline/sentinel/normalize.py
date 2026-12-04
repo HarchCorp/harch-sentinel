@@ -75,3 +75,47 @@ def normalize(records: list[IntelRecord]) -> list[IntelRecord]:
         by_id[merged.rec_id] = merged
 
     return list(by_id.values())
+
+
+def merge_cross_run(seeded: list[IntelRecord],
+                    fresh: list[IntelRecord]) -> list[IntelRecord]:
+    """Cross-run merge — a fresh record ENRICHES the committed record it
+    overlaps, never overwrites it (roadmap rank 7, ADR-S002 semantics).
+
+    Motivating case: a CVE enters KEV after it left the NVD 7-day window.
+    Within one run, normalize() merges NVD×KEV; across runs the fresh KEV
+    record used to upsert straight over the seeded NVD record (same
+    rec_id = the CVE) — the NVD CVSS/summary/references were lost.
+
+    Rules:
+    - different sources + vulnerability records for the same CVE ->
+      _merge_vuln (its role-picking by `exploited` covers every direction,
+      including a seeded record that is already corroborated);
+    - same source + same rec_id -> newest retrieval wins (unchanged);
+    - different sources sharing a non-vulnerability rec_id -> fresher
+      payload wins (unchanged upsert semantics);
+    - no overlap -> the fresh record is added.
+    """
+    out = list(seeded)
+    pos = {r.rec_id: i for i, r in enumerate(out)}
+    for fr in fresh:
+        i = pos.get(fr.rec_id)
+        if i is None:
+            out.append(fr)
+            pos[fr.rec_id] = len(out) - 1
+            continue
+        seed = out[i]
+        if (seed.provenance.name != fr.provenance.name
+                and fr.rtype == "vulnerability" and fr.cve
+                and seed.rtype == "vulnerability"
+                and seed.cve == fr.cve):
+            # cross-source arrival for the same CVE: enrich, never overwrite
+            out[i] = _merge_vuln(seed, fr)
+        elif fr.provenance.name == seed.provenance.name:
+            # same source re-seeing the same record: newest retrieval wins
+            if fr.provenance.retrieved_at >= seed.provenance.retrieved_at:
+                out[i] = fr
+        else:
+            # different sources sharing a non-vulnerability rec_id
+            out[i] = fr
+    return out

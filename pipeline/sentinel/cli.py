@@ -83,6 +83,12 @@ def main(argv=None) -> int:
     external = sum(1 for r in records
                    if r.provenance.name != "harch-observatory")
     if external == 0 and _existing_total(DATA) > 0:
+        # ::error annotation -> the scheduled-run failure email and the
+        # Actions page both state the cause (total outage), not just "job
+        # failed" (roadmap rank 7: alert on total outage)
+        print("::error::title=SENTINEL TOTAL OUTAGE|every external source "
+              "failed while a snapshot already exists — publishing a cold "
+              "day is refused; see data/limitations.json")
         print("ABORTED: every external source failed while a snapshot "
               "already exists — publishing a cold day is refused; see "
               "data/limitations.json")

@@ -111,6 +111,7 @@ def test_total_external_outage_aborts_run(monkeypatch, tmp_path):
             license_id="harch-obs",
         ))
     monkeypatch.setattr(cli, "DATA", str(data))
+    monkeypatch.setattr(cli, "DB", str(tmp_path / "t.db"))  # full isolation
     monkeypatch.setattr(cli, "_ingest_all", lambda d: ([obs_only], ["kev: down"]))
 
     rc = cli.main(["run"])
@@ -132,6 +133,7 @@ def test_partial_outage_still_publishes(monkeypatch, tmp_path):
     one_live = make_record(rec_id="CERTFR-2026-AVI-2004",
                            title="Partial outage day")
     monkeypatch.setattr(cli, "DATA", str(data))
+    monkeypatch.setattr(cli, "DB", str(tmp_path / "t.db"))  # full isolation
     monkeypatch.setattr(cli, "_ingest_all",
                         lambda d: ([one_live], ["kev: down"]))
 

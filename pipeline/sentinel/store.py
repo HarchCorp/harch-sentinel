@@ -34,6 +34,13 @@ class Store:
         self.db = sqlite3.connect(path)
         self.db.executescript(SCHEMA)
 
+    def reset(self) -> None:
+        """Empty the store. publish() rebuilds it from (committed snapshot
+        ∪ fresh records) so it stays a pure cache: a row left by a previous
+        run against a DIFFERENT data_dir (or a record removed from the
+        snapshot) can never leak into the published truth."""
+        self.db.execute("DELETE FROM records")
+
     def upsert(self, rec: IntelRecord) -> None:
         self.db.execute(
             """INSERT INTO records (rec_id, rtype, title, classification, priority,
