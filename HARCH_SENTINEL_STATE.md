@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — pipeline hardened (cold-store orphan bug fixed, snapshot-consistency gate in CI), 44/44 tests green, production on GitHub Pages (last updated 2026-12-04).
+Healthy and live — pipeline hardened (cold-store orphan bug fixed, snapshot-consistency gate in CI), **cross-run enrichment shipped (chantier 47: a KEV arrival now enriches the seeded NVD record instead of overwriting it; store made pure per publish)**, 53/53 tests green, production on GitHub Pages (last updated 2026-12-05).
 
 ## What the project is
 
@@ -31,11 +31,15 @@ failing sources are reported as limitations, never faked.
   `data/limitations.json`; `data/observatory/*.json` (curated),
   `data/reports/`, `data/sources.json` (license register).
 - **Site** — `site/build.py` (stdlib-only, deterministic, no network)
-  renders `dist/` from `data/`; deployed by `.github/workflows/ci.yml`
-  → `deploy-pages` job (`actions/deploy-pages@v4`) on every push to
-  `main` → https://harchcorp.github.io/harch-sentinel/ . No `gh-pages`
-  branch; Pages serves the workflow artifact. Vercel root-domain path
-  documented in `docs/DEPLOYMENT.md` (`vercel.json` ready).
+  renders `dist/` from `data/`; deployed to
+  https://harchcorp.github.io/harch-sentinel/ on every push to `main`
+  (ci.yml `deploy-pages`) AND by the ingest workflow's own `deploy-pages`
+  job whenever the daily run pushes data (required: the data commit is
+  pushed with GITHUB_TOKEN, which does NOT trigger ci — without the job
+  every daily ingest left the site one data-generation stale; fixed
+  2026-12-05). No `gh-pages` branch; Pages serves the workflow artifact.
+  Vercel root-domain path documented in `docs/DEPLOYMENT.md`
+  (`vercel.json` ready).
 - **Validation** — `pipeline/sentinel/validate.py` (gate R1–R7 for
   fresh records), `scripts/validate_data.py` (committed-snapshot gate:
   records ↔ index ↔ stats), both wired into CI and into
@@ -44,10 +48,10 @@ failing sources are reported as limitations, never faked.
 
 ## What works
 
-- 36 pre-existing tests + 8 new = 44/44 green locally
+- 36 pre-existing tests + 8 + 9 new = 53/53 green locally
   (`python -m pytest tests/ -q`), including site build integrity,
-  internal-link resolution, BASE_PATH deployment, and now snapshot
-  consistency and publish continuity.
+  internal-link resolution, BASE_PATH deployment, snapshot
+  consistency, publish continuity and cross-run enrichment.
 - Full dataset audit (2026-12-04, `scripts/validate_data.py` and an
   independent copy at `/home/z/my-project/scripts/agent2_validate.py`):
   **1964 record files, 1964 index entries, 0 parse failures, 0 schema
@@ -72,7 +76,48 @@ failing sources are reported as limitations, never faked.
 - Nothing reproducibly broken after this session. Remaining risks are
   listed under "Findings not yet fixed".
 
-## Work completed this session
+## Work completed this session (2026-12-05, chantier 47 — roadmap rank 7)
+
+Trigger: the 2026-12-04 15:14 UTC ingest run **failed at the test step**
+(`test_partial_outage_still_publishes`: 1965 foreign record ids leaked
+into the test's tmp index). Root causes, both fixed:
+
+1. **Store purity** (the CI failure): `publish()` never reset the SQLite
+   cache — the CI job's real ingest step populated `pipeline/intel.db`,
+   then the tests (DATA monkeypatched, DB not) saw those rows leak. Now
+   `Store.reset()` runs first: publish is a pure function of (committed
+   snapshot, fresh records). Also fixes: a record removed from the
+   snapshot no longer resurrects from cache; tests patch `cli.DB` too.
+2. **Cross-run enrichment** (roadmap rank 7 / finding 1): a CVE entering
+   KEV after leaving the NVD window overwrote the NVD record (same
+   rec_id = CVE), losing CVSS/summary/references.
+   `normalize.merge_cross_run()` applies the ADR-S002 `_merge_vuln`
+   rules in every direction (KEV-after-NVD, NVD-after-KEV, KEV over an
+   already-corroborated record): the record becomes corroborated, NVD
+   technical data is retained, CISA corroboration is added.
+3. **Total-outage alert** (rank 7): the abort guard now emits
+   `::error::title=SENTINEL TOTAL OUTAGE|…` — the scheduled-run failure
+   email and the Actions page state the cause explicitly.
+
+Verified: 53/53 tests; full real-data e2e on a scratch copy (5 live
+sources: 1811 KEV / 118 NVD / 25 CERT-FR / 25 DGSSI / 10 Talos / 9
+observatory → 2053 files = index = stats, validate_data PASS, site
+rebuild 1974 pages, the 4 existing corroborated records kept their
+CVSS and payload); CI green on 0981d0b; ingest workflow_dispatch run
+triggered to close the data gap left by the failed run.
+4. **Deploy-after-data production defect fixed (`ab8eb65`)**: the data
+   commit is pushed with GITHUB_TOKEN, which does NOT trigger the ci
+   workflow (GitHub blocks recursive runs) — every daily ingest left the
+   live site one data-generation stale until some other push happened
+   (observed: last deployment was at code commit 0981d0b while the data
+   commit fdf2680 never deployed). The ingest workflow now carries its own
+   `deploy-pages` job (needs/if-gated on `pushed` output, same
+   steps/permissions as ci's proven job). **Verified live**: deployment
+   `ab8eb65` (2026-12-04 20:27 UTC) serves today's data — the live feed
+   carries 2026-12-04 pubDates and the newest CVEs; daily 06:30 UTC runs
+   now deploy automatically.
+
+## Work completed in the previous session (2026-12-04)
 
 - `212350e` — `fix(pipeline) : l'instantané engagé redevient la mémoire
   de travail — plus de divergence index/enregistrements` — publish()
@@ -93,9 +138,10 @@ failing sources are reported as limitations, never faked.
 
 ## Tests & verification
 
-- `python -m pytest tests/ -q` → **44 passed** (verified twice, before
-  and after each change).
-- `python3 scripts/validate_data.py` → **PASS** (1964/1964/0/0/0/0).
+- `python -m pytest tests/ -q` → **53 passed** (44 + 9 cross-run/store-purity
+  vectors; verified before and after each change).
+- `python3 scripts/validate_data.py` → **PASS** (1964/1964/0/0/0/0 on the
+  committed snapshot; 2053/2053 on the e2e scratch run).
 - `python3 site/build.py` twice → identical bytes ("deterministic OK",
   1907 pages, 1964 records, 1810 KEV).
 - Cold-run simulation on a copy of the real snapshot: publish with a
@@ -110,11 +156,9 @@ failing sources are reported as limitations, never faked.
 
 ## Findings not yet fixed (ranked)
 
-1. **Cross-run NVD→KEV enrichment loss** (pre-existing, unchanged by
-   this session): if a CVE enters KEV after it left the NVD 7-day
-   window, the fresh KEV record upserts over the old NVD record file
-   (same rec_id), losing the NVD CVSS detail. A full fix would
-   normalize over the union of the seeded snapshot + fresh records.
+1. ~~Cross-run NVD→KEV enrichment loss~~ **DONE (2026-12-05, chantier 47)**:
+   `normalize.merge_cross_run` enriches over the seeded∪fresh union; the
+   store is reset per publish.
 2. **normalize() dedup dead code** (`pipeline/sentinel/normalize.py`):
    the "same source + same rec_id → newest wins" branch never fires for
    vulnerability records (they are routed to the by-cve map before
