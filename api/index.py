@@ -35,7 +35,32 @@ from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-DATA = os.path.join(REPO, "data")
+REPO_DATA = os.path.join(REPO, "data")
+
+
+def _resolve_data(candidates=None):
+    """Pick the snapshot directory that actually carries the bundle.
+
+    The Vercel Python runtime documents the function's working directory as
+    the base of the project (includeFiles/excludeFiles globs are project-root
+    relative), but that layout has never been observed on a live deployment
+    for this project — verified only locally. Cover every documented shape:
+    cwd/data (base-of-project layout), ../data (repo layout, api/index.py
+    beside data/), ./data (flat bundle). The first candidate carrying
+    index.json wins; if none does, keep the repo-layout default so every
+    endpoint answers the honest 503 instead of a fabricated empty card.
+    """
+    if candidates is None:
+        candidates = [os.path.join(os.getcwd(), "data"),
+                      REPO_DATA,
+                      os.path.join(HERE, "data")]
+    for c in candidates:
+        if os.path.isfile(os.path.join(c, "index.json")):
+            return c
+    return REPO_DATA
+
+
+DATA = _resolve_data()
 
 SERVICE = "Harch Sentinel Public API"
 DEFAULT_LIMIT = 25
@@ -249,6 +274,19 @@ class handler(BaseHTTPRequestHandler):
         code, _ = route(u.path, parse_qs(u.query))
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "public, max-age=300")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def do_OPTIONS(self):
+        # CORS preflight: the API is read-only GET/HEAD, no custom headers
+        # required from browsers — but preflights must not fail either.
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
+        self.send_header("Access-Control-Max-Age", "86400")
+        self.send_header("Allow", "GET, HEAD, OPTIONS")
         self.send_header("Content-Length", "0")
         self.end_headers()
 

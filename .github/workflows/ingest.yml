@@ -6,6 +6,11 @@ name: ingest
 on:
   schedule:
     - cron: "30 6 * * *"   # 06:30 UTC daily
+    # Backup run: GitHub scheduled workflows are best-effort — the 2026-12-05
+    # 06:30 UTC run was silently dropped (2026-12-04's was delayed to 15:14
+    # UTC and failed). A second off-hour entry halves the maximum staleness
+    # window and covers a dropped morning run.
+    - cron: "37 18 * * *"   # 18:37 UTC daily (backup)
   workflow_dispatch: {}     # manual trigger
 
 permissions:

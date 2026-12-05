@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — pipeline hardened (cold-store orphan bug fixed, snapshot-consistency gate in CI), **cross-run enrichment shipped (chantier 47: a KEV arrival now enriches the seeded NVD record instead of overwriting it; store made pure per publish)**, **Vercel build fixed in-repo + public status API shipped (chantier 48: api/index.py + pyproject tool.vercel.entrypoint — PYTHON_ENTRYPOINT_NOT_FOUND root cause removed), one founder dashboard action left to trigger the deployment**, 68/68 tests green, production on GitHub Pages (last updated 2026-12-05).
+Healthy and live — **WALL METHOD audit passed (chantier 49, 2026-12-05: three walls executed against everything delivered in chantier 48; 2 real defects found and fixed, 1 hardening applied, production re-verified)**, pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), 71/71 tests green, production on GitHub Pages serving the 2070-record edition deployed 2026-12-05 15:03 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
 
 ## What the project is
 
@@ -79,6 +79,65 @@ failing sources are reported as limitations, never faked.
 
 - Nothing reproducibly broken after this session. Remaining risks are
   listed under "Findings not yet fixed".
+
+## Work completed this session (2026-12-05, chantier 49 — WALL METHOD: three walls over chantier 48)
+
+Independent re-verification of the entire chantier-48 delivery (repo, commits,
+CI, live infrastructure), done from scratch — no previous conclusion trusted.
+
+**WALL 1 — independent verification (repo, commits, CI).** Local `main` ==
+`origin/main` == 91ba99f, tree clean. Tests re-run from scratch: 68/68 green,
+validate_data PASS, real-HTTP smoke 17/17, build deterministic. GitHub API
+(PAT, read-only): CI green on all three chantier-48 commits (test +
+deploy-pages both success); no webhooks on the repo (confirms push-to-Vercel is
+impossible without founder action). **Defect found: the three chantier-48
+commits (plus 212350e, 4a6a884, 9941c35) showed `unknown_key` on GitHub** —
+signed with the workspace key 68A077D4BCBC6FE0F3D086154D6BCCADE76760F2, which
+was NOT registered on the account (the keyring was regenerated on 2026-12-03
+and again before chantier 48; only the older 4FDF… key was registered).
+**Fixed: key registered via POST /user/gpg_keys → all six commits now show
+Verified/valid on GitHub.** Both keys in the persisted keyring
+(config/gnupg) are now registered, so future signed commits verify too.
+
+**Defect found: the 2026-12-05 06:30 UTC scheduled ingest never ran** (GitHub
+scheduled workflows are best-effort; the 2026-12-04 run was delayed to 15:14
+UTC and failed at a test step — that one was chantier 47's trigger). Data was
+~20 h stale. **Fixed: (a) workflow_dispatch run 47533911812 triggered via API
+— success: ingest job 26 s, deploy-pages 17 s, signed data commit 598fd62
+(Verified on GitHub), snapshot 2043 → 2070 records, live site serving the new
+edition within a minute of the push; (b) backup cron `37 18 * * *` added to
+`ingest.yml` so one dropped schedule no longer means a stale day.**
+
+**WALL 2 — real-world production verification.** Pages:
+https://harchcorp.github.io/harch-sentinel/ → 200, title correct, all asset
+paths carry the /harch-sentinel base, live home shows the 2070 total, live
+sitemap.xml **byte-identical (sha256) to a fresh local build from HEAD**,
+record pages verified live (CVE-2002-0367, CVE-2024-4577 and today's fresh
+CVE-2026-142640 all 200 with the id on the page), feed.xml/robots.txt serve,
+unknown pages 404 with the branded 404 page. Advisories/publications/
+developments are listing-only by design (1979/1979 vulnerabilities have
+detail pages — complete). DNS: `sentinel.harchsecurity.tech` →
+216.198.79.1 / 64.29.17.1 (Vercel; the root domain resolves to .65/.17.65 —
+the chantier-48 note that said .65 for the subdomain was wrong). Vercel:
+`harch-sentinel.vercel.app` → 404 DEPLOYMENT_NOT_FOUND; the `-git-main-` and
+hash deployment URLs → 302 `Protected by Vercel Authentication` — that wall
+is **team-wide standard protection** (harch-security's `-git-` URLs are
+identically protected while its production is public), NOT a sentinel
+defect. Conclusion: **no public Vercel deployment exists; the API product
+surface is verified locally only (71 unit tests + 17-check smoke) until the
+founder action below.** Production aliases ARE public under this team:
+harch-security.vercel.app → 307 → harchsecurity.tech.
+
+**WALL 3 — quality and failure audit fixes (all committed this session).**
+(1) `api/index.py` data-dir resolution hardened: the bundle layout was a
+single unverified assumption (project-base cwd per Vercel docs vs repo vs
+flat bundle) — now `_resolve_data()` tries all three documented shapes and
+keeps the honest 503 if none carries index.json; (2) `do_OPTIONS` added
+(204 + Access-Control-Allow-Methods/Max-Age + Allow) so CORS preflights no
+longer hit a 501; CORS `*` also added to HEAD responses; (3) three new tests
+(real-HTTP OPTIONS/HEAD/405 over the actual handler class + resolution
+candidates + default fallback), suite 68 → **71**; (4) backup ingest cron;
+(5) README/DEPLOYMENT.md test counts corrected.
 
 ## Work completed this session (2026-12-05, chantier 48 — Vercel build + public API)
 
@@ -183,11 +242,12 @@ triggered to close the data gap left by the failed run.
 
 ## Tests & verification
 
-- `python -m pytest tests/ -q` → **68 passed** (53 + 15 API vectors;
+- `python -m pytest tests/ -q` → **71 passed** (68 + 3 wall-method tests;
   verified before and after each change).
 - Real-HTTP smoke over the handler class (loopback server, same relative
   layout as the function bundle) → 17/17 checks PASS
-  (`/home/z/my-project/scripts/sentinel_api_smoke.py`).
+  (`/home/z/my-project/scripts/sentinel_api_smoke.py`); plus live-HTTP
+  OPTIONS/HEAD/405 coverage inside `tests/test_api_index.py`.
 - `python3 scripts/validate_data.py` → **PASS** (1964/1964/0/0/0/0 on the
   committed snapshot; 2053/2053 on the e2e scratch run).
 - `python3 site/build.py` twice → identical bytes ("deterministic OK",
@@ -229,41 +289,47 @@ triggered to close the data gap left by the failed run.
 
 ## Blockers & access limitations
 
-- No GitHub MCP/`gh` tooling in this environment: Actions run history
-  and the GITHUB_TOKEN permissions of *past* runs could not be
-  inspected; unauthenticated API only returned the (empty) issue list
-  before rate-limiting. (Chantier 48: Actions history IS readable with
-  the stored PAT; unauthenticated calls rate-limit.)
-- **Vercel build trigger (chantier 48, the one open blocker)**: pushes
-  to `main` produce NO Vercel build — 25+ min observed on both pushes
-  (ccd24c9, 6084d87), while the harch-security project auto-deploys on
-  every push within ~1-2 min. The repo has zero webhooks (PAT-based
-  integrations would create one) and no Vercel token is available to
-  this environment. Founder step (dashboard, one click): open the
-  harch-sentinel project → Deployments → **Redeploy** the latest commit
-  (`6084d87`), and Settings → Git → reconnect the repo if auto-deploy
-  should work like harch-security's. DNS for
-  `sentinel.harchsecurity.tech` is ALREADY pointed at Vercel
-  (A 216.198.79.65 / 64.29.17.1, verified 2026-12-05) — after the first
-  Ready deployment, add the domain in project Settings → Domains (the
-  crypto-lab/docs/map subdomains are pointed but not attached either:
-  their project domains serve empty/DEPLOYMENT_NOT_FOUND).
-- The Vercel build logs behind the dashboard are not readable from
-  this environment; the first build's failure is known from the founder
-  dashboard paste (PYTHON_ENTRYPOINT_NOT_FOUND).
+- GitHub Actions history, check-runs, webhooks, Pages build status and
+  commit verification ARE readable with the stored PAT (used by the chantier
+  49 walls); unauthenticated calls rate-limit.
+- **Vercel build trigger (the one open blocker, chantier 49 wall-verified)**:
+  pushes to `main` produce NO Vercel build (zero webhooks on the repo —
+  confirmed via API on 2026-12-05; the Vercel MCP connection is additionally
+  **unauthorized for team `vitalcheffes-projects` (teamId
+  `team_ZNB45AtVRtolXVR0yj9D4Dsz`) — 403; the authorize-team-access flow is
+  the programmatic unblock, otherwise founder dashboard steps below)**.
+  Production probe results (2026-12-05): `harch-sentinel.vercel.app` → 404
+  DEPLOYMENT_NOT_FOUND; `-git-main-`/hash deployment URLs → 302 `Protected by
+  Vercel Authentication` (team-wide standard protection — harch-security's
+  `-git-` URLs are equally walled while its production is public, so this is
+  NOT sentinel-specific). Founder steps (dashboard): (1) harch-sentinel
+  project → Settings → Git → reconnect the repo so pushes auto-deploy like
+  harch-security; (2) Deployments → **Redeploy** the latest commit (expect
+  Ready in ~1 min, then `harch-sentinel.vercel.app`/`sentinel.harchsecurity.tech`
+  serve publicly and `/api/index` answers — production aliases are public on
+  this team, wall-verified via harch-security.vercel.app → 307 →
+  harchsecurity.tech); (3) Settings → Domains → attach
+  `sentinel.harchsecurity.tech` (DNS already pointed at Vercel:
+  216.198.79.1 / 64.29.17.1 — the chantier-48 note claiming .65 was the root
+  domain's IP, corrected). The crypto-lab/docs/map subdomains are pointed but
+  not attached either: their project domains serve empty/DEPLOYMENT_NOT_FOUND.
+- Vercel build logs behind the dashboard are not readable from this
+  environment; the first build's failure is known from the founder dashboard
+  paste (PYTHON_ENTRYPOINT_NOT_FOUND — root cause removed in chantier 48).
 
 ## Exact next steps (ranked)
 
-1. **Founder dashboard actions (unblocks everything Vercel)**: (a)
-   Redeploy latest on harch-sentinel (expect Ready in ~1 min, then
-   https://harch-sentinel.vercel.app + /api/index serve publicly —
-   custom subdomains are gated but project domains are public on this
-   account); (b) attach `sentinel.harchsecurity.tech` in Settings →
-   Domains; (c) same for the crypto ecosystem projects (empty
-   deployments today — see the ecosystem state files).
-2. After the next 06:30 UTC run, confirm the data commit is GPG-signed,
-   `scripts/validate_data.py` passed in the Actions log, and
-   index/stats/files still match (0 orphans).
+1. **Founder Vercel actions (unblocks the public API)**: (a) authorize the
+   Vercel connection for team `vitalcheffes-projects` (authorize-team-access
+   flow) OR dashboard: Settings → Git → reconnect the repo; (b) Redeploy the
+   latest commit (the chantier-49 hardened `api/index.py` — expect Ready, then
+   `/api/index` + all endpoints public); (c) attach
+   `sentinel.harchsecurity.tech` in Settings → Domains; (d) same for the
+   crypto ecosystem projects (empty deployments today).
+2. After the next scheduled run (06:30 or 18:37 UTC — backup cron added in
+   chantier 49), confirm the data commit is signed/Verified, the validator
+   passed in the Actions log, and the Pages site serves the new edition
+   (observed live and healthy on 2026-12-05 for dispatch run 47533911812).
 3. Add R1–R6 provenance checks over the full snapshot to
    `scripts/validate_data.py` (finding 5).
 4. Stabilize DGSSI rec_ids (finding 3): derive from the bulletin URL

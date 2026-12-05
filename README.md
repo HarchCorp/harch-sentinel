@@ -37,7 +37,7 @@
 | Store | SQLite working memory + JSON published truth | `pipeline/sentinel/store.py` → `data/records/` |
 | Site | static generator, own design system "Vigie" | `site/build.py` → `dist/` |
 | Public API | read-only status API (Vercel function) | `api/index.py` |
-| Tests | 68 checks: adapters, scoring, validation, publish continuity, build integrity, API | `tests/` |
+| Tests | 71 checks: adapters, scoring, validation, publish continuity, build integrity, API (incl. real-HTTP methods) | `tests/` |
 | Data validation | committed snapshot gate: records ↔ index ↔ stats | `scripts/validate_data.py` |
 
 Decisions are recorded in [docs/adr/](docs/adr/) (S001–S004). Editorial
@@ -58,7 +58,7 @@ cd pipeline && pip install -e ".[test]"
 python3 -m sentinel.cli run      # full cycle: ingest → validate → publish
 python3 site/build.py            # render dist/ from the snapshot
 python3 scripts/validate_data.py # gate: records ↔ index ↔ stats
-python3 -m pytest tests/ -q      # 68 tests
+python3 -m pytest tests/ -q      # 71 tests
 ```
 
 ## Automation

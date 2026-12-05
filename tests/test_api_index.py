@@ -157,6 +157,61 @@ def test_unmounted_path():
     assert code == 404
 
 
+# ------------------------------------------------- data-dir resolution (wall 3)
+
+def test_data_resolution_picks_dir_carrying_snapshot(tmp_path):
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    flat = tmp_path / "flat"
+    flat.mkdir()
+    (flat / "index.json").write_text("[]", encoding="utf-8")
+    # the first candidate that actually carries the snapshot wins
+    assert api._resolve_data([str(empty), str(flat)]) == str(flat)
+    assert api._resolve_data([str(flat), str(empty)]) == str(flat)
+
+
+def test_data_resolution_defaults_to_repo_layout(tmp_path):
+    empty = tmp_path / "nothing"
+    empty.mkdir()
+    # no candidate valid -> repo-layout default keeps the 503 honesty path
+    assert api._resolve_data([str(empty)]) == api.REPO_DATA
+    assert os.path.isfile(os.path.join(api.REPO_DATA, "index.json"))
+
+
+# --------------------------------------- real handler over HTTP: OPTIONS/HEAD/405
+
+def test_handler_methods_over_http():
+    import http.server
+    import threading
+    import urllib.error
+    import urllib.request
+    srv = http.server.HTTPServer(("127.0.0.1", 0), api.handler)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d/api/index" % port
+    try:
+        req = urllib.request.Request(base, method="OPTIONS")
+        with urllib.request.urlopen(req, timeout=10) as r:
+            assert r.status == 204
+            assert r.headers.get("Access-Control-Allow-Origin") == "*"
+            assert "OPTIONS" in r.headers.get("Allow", "")
+        req = urllib.request.Request(base, method="HEAD")
+        with urllib.request.urlopen(req, timeout=10) as r:
+            assert r.status == 200
+            assert r.headers.get("Access-Control-Allow-Origin") == "*"
+            assert r.headers.get("Content-Length") == "0"
+        req = urllib.request.Request(base, method="POST")
+        try:
+            urllib.request.urlopen(req, timeout=10)
+            raised = False
+        except urllib.error.HTTPError as e:
+            raised = True
+            assert e.code == 405
+        assert raised
+    finally:
+        srv.shutdown()
+
+
 # ---------------------------------------------------------------- honesty: no data → 503
 
 def test_missing_data_answers_503(tmp_path, monkeypatch):
