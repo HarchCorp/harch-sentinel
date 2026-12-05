@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — pipeline hardened (cold-store orphan bug fixed, snapshot-consistency gate in CI), **cross-run enrichment shipped (chantier 47: a KEV arrival now enriches the seeded NVD record instead of overwriting it; store made pure per publish)**, **Vercel deployment repaired + public status API shipped (chantier 48: api/index.py — PYTHON_ENTRYPOINT_NOT_FOUND fixed)**, 68/68 tests green, production on GitHub Pages (last updated 2026-12-05).
+Healthy and live — pipeline hardened (cold-store orphan bug fixed, snapshot-consistency gate in CI), **cross-run enrichment shipped (chantier 47: a KEV arrival now enriches the seeded NVD record instead of overwriting it; store made pure per publish)**, **Vercel build fixed in-repo + public status API shipped (chantier 48: api/index.py + pyproject tool.vercel.entrypoint — PYTHON_ENTRYPOINT_NOT_FOUND root cause removed), one founder dashboard action left to trigger the deployment**, 68/68 tests green, production on GitHub Pages (last updated 2026-12-05).
 
 ## What the project is
 
@@ -112,7 +112,14 @@ Trigger: the first Vercel deployment of the imported project failed
 Verified locally: 68/68 tests; real-HTTP smoke of the actual handler
    class (17/17 checks — statuses, verbatim stats, ordering, CORS,
    content-type); build determinism byte-identical (1964 pages);
-   `scripts/validate_data.py` PASS. Live deployment verified post-push.
+   `scripts/validate_data.py` PASS; CI green on both commits (ccd24c9,
+   6084d87). Live deployment NOT yet verified: 25+ min after the pushes
+   the Vercel project domain still returns DEPLOYMENT_NOT_FOUND — the
+   imported project deploys no build on push (unlike the harch-security
+   project, which auto-deploys in ~1-2 min; no repo webhooks exist —
+   see "Blockers"). The fix itself is the account-proven shape
+   (harch-security chantier 36: bare api/ is NOT picked up, hence the
+   `pyproject.toml` `tool.vercel.entrypoint = "api/index.py:handler"`).
 
 ## Work completed in the previous session (2026-12-05, chantier 47 — roadmap rank 7)
 
@@ -225,19 +232,38 @@ triggered to close the data gap left by the failed run.
 - No GitHub MCP/`gh` tooling in this environment: Actions run history
   and the GITHUB_TOKEN permissions of *past* runs could not be
   inspected; unauthenticated API only returned the (empty) issue list
-  before rate-limiting. The 2026-12-04 06:30 UTC scheduled run outcome
-  is unverified.
-- The live site itself was not fetched (network to github.io not
-  attempted); conclusions about production come from the committed
-  code, the deploy workflow definition, and CI tests.
+  before rate-limiting. (Chantier 48: Actions history IS readable with
+  the stored PAT; unauthenticated calls rate-limit.)
+- **Vercel build trigger (chantier 48, the one open blocker)**: pushes
+  to `main` produce NO Vercel build — 25+ min observed on both pushes
+  (ccd24c9, 6084d87), while the harch-security project auto-deploys on
+  every push within ~1-2 min. The repo has zero webhooks (PAT-based
+  integrations would create one) and no Vercel token is available to
+  this environment. Founder step (dashboard, one click): open the
+  harch-sentinel project → Deployments → **Redeploy** the latest commit
+  (`6084d87`), and Settings → Git → reconnect the repo if auto-deploy
+  should work like harch-security's. DNS for
+  `sentinel.harchsecurity.tech` is ALREADY pointed at Vercel
+  (A 216.198.79.65 / 64.29.17.1, verified 2026-12-05) — after the first
+  Ready deployment, add the domain in project Settings → Domains (the
+  crypto-lab/docs/map subdomains are pointed but not attached either:
+  their project domains serve empty/DEPLOYMENT_NOT_FOUND).
+- The Vercel build logs behind the dashboard are not readable from
+  this environment; the first build's failure is known from the founder
+  dashboard paste (PYTHON_ENTRYPOINT_NOT_FOUND).
 
 ## Exact next steps (ranked)
 
-1. After the next 06:30 UTC run, confirm the data commit is GPG-signed,
+1. **Founder dashboard actions (unblocks everything Vercel)**: (a)
+   Redeploy latest on harch-sentinel (expect Ready in ~1 min, then
+   https://harch-sentinel.vercel.app + /api/index serve publicly —
+   custom subdomains are gated but project domains are public on this
+   account); (b) attach `sentinel.harchsecurity.tech` in Settings →
+   Domains; (c) same for the crypto ecosystem projects (empty
+   deployments today — see the ecosystem state files).
+2. After the next 06:30 UTC run, confirm the data commit is GPG-signed,
    `scripts/validate_data.py` passed in the Actions log, and
    index/stats/files still match (0 orphans).
-2. Fix finding 1: normalize over the seeded snapshot union so a KEV
-   addition merges with (not replaces) an existing NVD record.
 3. Add R1–R6 provenance checks over the full snapshot to
    `scripts/validate_data.py` (finding 5).
 4. Stabilize DGSSI rec_ids (finding 3): derive from the bulletin URL
