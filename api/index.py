@@ -23,10 +23,13 @@ if a snapshot file is missing from the deployment bundle the endpoint
 answers 503 and says so, it never fabricates. Read-only, defensive use
 only (ADR-S004).
 
-Why this file exists: the Vercel project auto-detects Python from the
-repo's .py files, and its build requires a Python entrypoint
-(PYTHON_ENTRYPOINT_NOT_FOUND otherwise). api/index.py is that entrypoint
-AND a real product surface — not a stub.
+Why this file exists: under a Vercel project configured with the
+Python framework preset, the build requires a Python entrypoint
+(PYTHON_ENTRYPOINT_NOT_FOUND otherwise) — pyproject.toml points at
+this module with tool.vercel.entrypoint = "api.index:handler"
+(module:object). Under the "Other" preset the same file builds as a
+file-based function serving /api/index. Either way it is a real
+product surface — not a stub.
 """
 from http.server import BaseHTTPRequestHandler
 import json

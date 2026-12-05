@@ -35,9 +35,9 @@
 | Provenance gate | R1–R7 validation, blocks invalid data | `pipeline/sentinel/validate.py` |
 | Scoring | deterministic, decomposable priority | `pipeline/sentinel/scoring.py` |
 | Store | SQLite working memory + JSON published truth | `pipeline/sentinel/store.py` → `data/records/` |
-| Site | static generator, own design system "Vigie" | `site/build.py` → `dist/` |
+| Site | static generator, own design system "Vigie" | `site/build.py` → `dist/` (Vercel: `public/`) |
 | Public API | read-only status API (Vercel function) | `api/index.py` |
-| Tests | 72 checks: adapters, scoring, validation, provenance gate, publish continuity, build integrity, API (incl. real-HTTP methods) | `tests/` |
+| Tests | 77 checks: adapters, scoring, validation, provenance gate, publish continuity, build integrity (incl. dual-preset output dir), API (incl. real-HTTP methods) | `tests/` |
 | Data validation | committed snapshot gate: records ↔ index ↔ stats + R1–R6 provenance over every record | `scripts/validate_data.py` |
 
 Decisions are recorded in [docs/adr/](docs/adr/) (S001–S004). Editorial
@@ -58,7 +58,7 @@ cd pipeline && pip install -e ".[test]"
 python3 -m sentinel.cli run      # full cycle: ingest → validate → publish
 python3 site/build.py            # render dist/ from the snapshot
 python3 scripts/validate_data.py # gate: records ↔ index ↔ stats
-python3 -m pytest tests/ -q      # 72 tests
+python3 -m pytest tests/ -q      # 77 tests
 ```
 
 ## Automation
@@ -73,7 +73,10 @@ python3 -m pytest tests/ -q      # 72 tests
   root later (`docs/DEPLOYMENT.md`).
 - **Vercel** (imported project, 2026-12-05): the same static build plus a
   read-only public status API at `/api/index` (`api/index.py`, see
-  `docs/DEPLOYMENT.md` for the endpoint table).
+  `docs/DEPLOYMENT.md` for the endpoint table). Deploys once the founder
+  fixes the project Root Directory (chantier 52 — the import auto-set it
+  to `pipeline/`, so every build currently fails before reading
+  `vercel.json`).
 
 ## Sources & licensing
 

@@ -140,3 +140,19 @@ def test_base_path_build(tmp_path, monkeypatch):
     search = open(os.path.join(tmp_path, "search", "index.html"),
                   encoding="utf-8").read()
     assert '"u":"/harch-sentinel/' in search or '"u": "/harch-sentinel/' in search
+
+
+def test_custom_output_dir_argument(tmp_path):
+    """`python3 site/build.py public` — the Vercel buildCommand renders the
+    same site into public/ (dual-preset deployment, chantier 52)."""
+    if not glob.glob(os.path.join(REPO, "data", "records", "*.json")):
+        pytest.skip("no data snapshot yet — run the pipeline first")
+    import build
+    out = str(tmp_path / "public")
+    try:
+        build.main(out)
+        for page in ["index.html", "404.html", "feed.xml", "sitemap.xml",
+                     "vulnerabilities/index.html", "assets/main.css"]:
+            assert os.path.exists(os.path.join(out, page)), page
+    finally:
+        build.OUT = os.path.join(REPO, "dist")  # restore the default

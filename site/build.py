@@ -2,7 +2,9 @@
 """Harch Sentinel — static site generator.
 
 Reads the published data snapshot (data/) and renders the public site
-(dist/). Deterministic: same data in, same bytes out. No external
+(dist/ by default; an optional argument selects another output
+directory — Vercel builds to public/, GitHub Pages to dist/).
+Deterministic: same data in, same bytes out. No external
 dependencies. The build NEVER fetches the network — the data snapshot
 is committed to git and produced by the ingestion pipeline.
 """
@@ -15,6 +17,7 @@ import json
 import os
 import re
 import shutil
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -774,7 +777,17 @@ def build_sitemap(recs, reports):
 # ------------------------------------------------------------------ main
 
 
-def main():
+def main(out=None):
+    """Render the site.
+
+    `out` overrides the default dist/ output directory. Vercel passes
+    "public": under the Python framework preset Vercel serves public/
+    as static; under the "Other" preset vercel.json outputDirectory
+    points there too — one committed build, both presets served.
+    """
+    global OUT
+    if out:
+        OUT = os.path.abspath(out)
     recs = load_records()
     for r in recs:
         r["_bucket"] = ("CRITICAL" if r["priority"] >= 80 else
@@ -855,4 +868,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

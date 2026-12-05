@@ -15,27 +15,67 @@ How it works:
 - Tests run first (`test` job) — a failing suite blocks the deploy.
 - The build is deterministic: same data snapshot, same bytes.
 
-## Vercel (live since 2026-12-05 — chantier 48)
+## Vercel (one founder fix away — root-caused in chantier 52)
 
-The repo is imported as a Vercel project. Vercel **auto-detects Python**
-from the repo's .py files, so the build requires a Python entrypoint —
-without one it fails with `PYTHON_ENTRYPOINT_NOT_FOUND` (observed on the
-first import, 2026-12-05 23:30 UTC). The entrypoint is `api/index.py`,
-which is a real product surface, not a stub: the **Harch Sentinel public
-status API**.
+Every push to `main` triggers a Vercel build (the repo is connected),
+but **every build fails with `PYTHON_ENTRYPOINT_NOT_FOUND` until one
+dashboard setting is fixed**. Root cause (reproduced byte-for-byte
+locally with `vercel build`, CLI 68.6.0, chantier 52): the project was
+imported with **Root Directory = `pipeline/`** — at import time the
+repo root had no `pyproject.toml` yet, so Vercel's wizard scanned
+subdirectories, found `pipeline/pyproject.toml` as the first Python
+marker, and suggested `pipeline/` + Framework Preset "Python"; the
+defaults were accepted. The build therefore runs *inside* `pipeline/`,
+where no Python entrypoint can ever exist (the API lives at the repo
+root), and it fails before `vercel.json` is even read. **No repo-side
+change can fix a wrong build root** — an entrypoint outside the build
+root is impossible.
 
-`vercel.json` drives the deployment:
+### Founder one-time fix (dashboard, ~1 minute)
 
-- `buildCommand: python3 site/build.py` + `outputDirectory: dist` — the
-  same deterministic static site, built **without** `BASE_PATH` (root
-  domain layout, the build default).
-- `functions.api/index.py` — the public status API; `includeFiles:
-  data/*.json` bundles the published snapshot's top-level JSONs
-  (stats / index / sources / limitations) into the function;
-  `excludeFiles` keeps the bundle lean (records, observatory, reports,
-  pipeline, tests… are not bundled — the static site serves them).
+1. **Settings → General → Root Directory** → set to the repository
+   root (`./`) → Save. (This is THE fix.)
+2. Same page → **Framework Preset** → **Other** (recommended: static
+   output + `api/index.py` as a file-based function serving only
+   `/api/*` — the production harch-security shape). The repo also
+   builds green under **Python** (see below), so either works.
+3. **Deployments → Redeploy** (or push any commit). Expect Ready in
+   ~1 min; then `harch-sentinel.vercel.app` serves and `/api/index`
+   answers.
+4. Then **Settings → Domains** → attach `sentinel.harchsecurity.tech`
+   (DNS already points at Vercel: A 216.198.79.1 / 64.29.17.1).
+
+### Why the repo now builds under BOTH presets (chantier 52)
+
+- `pyproject.toml`: `tool.vercel.entrypoint = "api.index:handler"` —
+  the builder requires **module:object**; the chantier-48 file-path
+  form (`api/index.py:handler`) was rejected (reproduced locally
+  under Framework Preset = Python). Note: the harch-security
+  "chantier 36 lesson" does not transfer — that repo has a root
+  `package.json`, so it is never detected as a Python-framework
+  project; its `api/*.py` run as classic file-based functions.
+- `vercel.json` builds to **`public/`** (`python3 site/build.py public`,
+  root-domain layout — no `BASE_PATH`): under **Other**,
+  `outputDirectory: public` serves the static site; under **Python**,
+  Vercel serves `public/` as static and routes everything else to the
+  entrypoint function (which serves `/api/*` and 404s the rest — under
+  the Python preset unknown paths answer the API's JSON 404 instead
+  of the branded 404 page). Both presets serve the identical site +
+  API from the same committed snapshot.
+- `functions.api/index.py` — `includeFiles: data/*.json` bundles the
+  published snapshot's top-level JSONs (stats / index / sources /
+  limitations) into the function; `excludeFiles` keeps the bundle
+  lean (records, observatory, reports, pipeline, tests… are not
+  bundled — the static site serves them).
 - `cleanUrls` and the three security headers mirror the production
   harch-security deployment on the same platform.
+- GitHub Pages is untouched: the default output stays `dist/`
+  (`ci.yml` / `ingest.yml` build with `BASE_PATH`, no argument).
+- Local reproduction recipe (how all of this was verified):
+  `npx vercel@68.6.0 build` against a scratch `.vercel/project.json` —
+  `framework: null` → green (static + function); `framework: "python"`
+  → green (public/ static + entrypoint function);
+  `rootDirectory: "pipeline"` → the exact platform error.
 
 ### Public status API (read-only, CORS `*`, cache 5 min)
 

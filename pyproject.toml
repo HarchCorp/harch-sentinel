@@ -4,9 +4,12 @@ version = "1.0.0"
 requires-python = ">=3.12"
 dependencies = []
 
-# Vercel Python runtime — the builder does NOT pick up a bare api/ directory
-# on this platform (live-verified on harch-security, chantier 36: 404 before /
-# 200 after adding this exact setting). api/index.py is both the required
-# Python entrypoint and the public status API (chantier 48).
+# Vercel Python runtime. The value is module:object — the builder
+# resolves module "api.index" to api/index.py and object "handler"
+# inside it. A file-path form ("api/index.py:handler", the chantier-48
+# value) is rejected with PYTHON_ENTRYPOINT_NOT_FOUND (verified
+# locally with `vercel build`, CLI 68.6.0, Framework Preset = Python).
+# This setting only matters under the Python preset; under "Other"
+# api/index.py builds as a file-based function and this is ignored.
 [tool.vercel]
-entrypoint = "api/index.py:handler"
+entrypoint = "api.index:handler"

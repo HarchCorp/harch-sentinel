@@ -18,7 +18,12 @@ cost, while every conclusion must remain auditable.
    `data/index.json`, `data/stats.json`, `data/limitations.json`.
 3. SQLite (`pipeline/intel.db`, gitignored) is the queryable working store;
    JSON is the published truth — diffable, reviewable, portable.
-4. Deployment is Vercel (`vercel.json`): `python3 site/build.py` → `dist/`.
+4. Deployment is Vercel (`vercel.json`): `python3 site/build.py public`
+   → `public/`, served as static under both the "Other" preset
+   (`outputDirectory`) and the Python preset (`public/` convention),
+   plus the `api/index.py` function (entrypoint under the Python
+   preset, file-based function under "Other"). The Vercel build root
+   MUST be the repository root (see docs/DEPLOYMENT.md).
 
 ## Consequences
 

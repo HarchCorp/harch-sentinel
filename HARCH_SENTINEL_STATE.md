@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — **stable record identity shipped (chantier 51, 2026-12-05: DGSSI/TALOS rec_ids re-anchored on the URL path — a host change can never fork an id; 50 snapshot records migrated, 76/76 tests, live ingest-continuity simulated, REAL scheduled ingest survived the migration)**, WALL METHOD audit passed (chantier 49: three walls over chantier 48; 2 defects fixed, production re-verified), pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate over the whole committed snapshot (chantier 50: 2070/2070 clean)**, production on GitHub Pages serving the 2074-record edition deployed 2026-12-05 15:52 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
+Healthy and live — **stable record identity shipped (chantier 51, 2026-12-05: DGSSI/TALOS rec_ids re-anchored on the URL path — a host change can never fork an id; 50 snapshot records migrated, 76/76 tests, live ingest-continuity simulated, REAL scheduled ingest survived the migration)**, WALL METHOD audit passed (chantier 49: three walls over chantier 48; 2 defects fixed, production re-verified), pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate over the whole committed snapshot (chantier 50: 2070/2070 clean)**, production on GitHub Pages serving the 2074-record edition deployed 2026-12-05 15:52 UTC. Vercel build ROOT-CAUSED (chantier 52, 2026-12-05): the project import set Root Directory = `pipeline/`, so every Vercel build runs inside pipeline/ where no entrypoint can exist and fails with PYTHON_ENTRYPOINT_NOT_FOUND regardless of repo fixes; the repo is now dual-preset-ready (module:object entrypoint + public/ static output — both presets build green locally) and awaits one founder dashboard fix: Root Directory → repo root (exact steps below).
 
 ## What the project is
 
@@ -41,9 +41,12 @@ failing sources are reported as limitations, never faked.
 - **Public API (Vercel)** — `api/index.py` (chantier 48): read-only status
   API exposing the committed snapshot as JSON (`/api/index`, `/stats`,
   `/recent`, `/record?id=`, `/sources`, `/limitations`, `/health`);
-  doubles as the Python entrypoint the auto-detected Vercel Python preset
-  requires. 503-with-reason when the bundle lacks a data file; never
-  fabricated. CORS `*`, 5-min cache.
+  under the Vercel Python preset it is the entrypoint
+  (`tool.vercel.entrypoint = "api.index:handler"`, module:object —
+  chantier 52), under "Other" a file-based function at /api/index.
+  503-with-reason when the bundle lacks a data file; never fabricated.
+  CORS `*`, 5-min cache. The Vercel build renders to `public/` so both
+  presets serve the same static site.
 - **Validation** — `pipeline/sentinel/validate.py` (gate R1–R7 for
   fresh records), `scripts/validate_data.py` (committed-snapshot gate:
   records ↔ index ↔ stats), both wired into CI and into
@@ -52,10 +55,11 @@ failing sources are reported as limitations, never faked.
 
 ## What works
 
-- 36 pre-existing tests + 8 + 9 new = 53/53 green locally
-  (`python -m pytest tests/ -q`), including site build integrity,
-  internal-link resolution, BASE_PATH deployment, snapshot
-  consistency, publish continuity and cross-run enrichment.
+- 77/77 green locally (`python -m pytest tests/ -q`, chantier 52),
+  including site build integrity, internal-link resolution, BASE_PATH
+  deployment, custom output dir (dual-preset), snapshot consistency,
+  publish continuity, cross-run enrichment and the API (incl.
+  real-HTTP methods).
 - Full dataset audit (2026-12-04, `scripts/validate_data.py` and an
   independent copy at `/home/z/my-project/scripts/agent2_validate.py`):
   **1964 record files, 1964 index entries, 0 parse failures, 0 schema
@@ -79,6 +83,71 @@ failing sources are reported as limitations, never faked.
 
 - Nothing reproducibly broken after this session. Remaining risks are
   listed under "Findings not yet fixed".
+
+## Work completed this session (2026-12-05, chantier 52 — Vercel build root-caused: Root Directory = pipeline/)
+
+Trigger: the founder pasted the build log of the a33fef8 push (the first
+observed auto-triggered Vercel build — the repo has been connected since
+the chantier-49 founder action): failed with the same generic
+`PYTHON_ENTRYPOINT_NOT_FOUND` as the first import build, despite
+chantier 48's entrypoint config. Investigation with `npx vercel@68.6.0
+build` against scratch `.vercel/project.json` settings — every platform
+behavior reproduced, the error byte-for-byte:
+
+1. **Root cause: the import set Root Directory = `pipeline/`.** The
+   platform's GENERIC error variant ("No python entrypoint found … or
+   define an entrypoint in one of: app.py, …, api/index.py, …") only
+   occurs when the build root has NO entrypoint setting AND no default
+   candidate file — impossible at the repo root (api/index.py IS a
+   default candidate, and the setting exists). Reproduced exactly with
+   `rootDirectory: "pipeline"`: the build runs inside pipeline/ (its
+   pyproject.toml has no entrypoint, the directory has no candidate
+   file) — the platform's message, verbatim. Why the import chose it: at
+   import time the repo ROOT had no pyproject.toml (chantier 48 added it
+   AFTER the import failure), so the wizard scanned subdirectories and
+   suggested the first Python marker found: pipeline/pyproject.toml.
+   **No repo-side change can fix a wrong build root** — an entrypoint
+   outside the build root is impossible; the founder dashboard fix
+   (below + DEPLOYMENT.md) is the only unblock.
+2. **The chantier-48 entrypoint format was invalid anyway** (found while
+   mapping the error): under Framework Preset = Python a file-path form
+   is rejected — `"api/index.py:handler"` produces the SPECIFIC error
+   variant ('…but no matching module file was found. Use "module:object"
+   format'). Fixed: `entrypoint = "api.index:handler"` (module api.index
+   → api/index.py, object handler) — verified in the generated bundle
+   launcher (`__VC_HANDLER_MODULE_NAME: "api.index"`,
+   `__VC_HANDLER_VARIABLE_NAME: "handler"`).
+3. **The Python preset drops the static site** (found while mapping):
+   under Python, `outputDirectory` is ignored and ALL routes go to the
+   single entrypoint function (the build output had NO static
+   directory). Vercel's framework convention serves `public/` at the
+   build root as static. Fixed: `site/build.py` takes an optional
+   output-dir argument (default `dist/` — GitHub Pages/CI untouched);
+   `vercel.json` buildCommand renders `public/` → **both presets now
+   serve the identical site + API** (Other: outputDirectory public +
+   file-based function; Python: public/ static convention + entrypoint
+   function). New test `test_custom_output_dir_argument`; suite 76 →
+   **77**.
+4. **harch-security lesson corrected**: that repo's
+   `entrypoint = "api/scan.py:handler"` (also file-path form) never went
+   through the Python framework builder — its root `package.json` means
+   import detection never picks the Python preset; its api/*.py run as
+   classic file-based functions. The "chantier 36: 404→200" causation
+   was misattributed; the file-path entrypoint form was never valid
+   anywhere.
+
+Verified locally (matrix, CLI 68.6.0): framework null (Other) @ repo
+root → green — static 1995 pages + functions/api/index.func with
+data/*.json; python @ repo root → green — public/ static + python.func
+entrypoint bundle (api/index.py + data/*.json via includeFiles);
+python @ pipeline/ → the exact platform error (expected red until the
+founder fixes Root Directory). 77/77 tests, validate_data PASS
+(2074/2074), real-HTTP API smoke 17/17, dist build deterministic.
+
+Commit: pyproject.toml (module:object), site/build.py (out-dir arg),
+vercel.json (public/ + excludeFiles), .gitignore (public/), tests (+1),
+api/index.py docstring, README, ADR-S001, DEPLOYMENT.md (root cause +
+founder steps), this state file.
 
 ## Work completed this session (2026-12-05, chantier 51 — stable record identity, DGSSI rec_id)
 
@@ -302,8 +371,9 @@ triggered to close the data gap left by the failed run.
 
 ## Tests & verification
 
-- `python -m pytest tests/ -q` → **72 passed** (68 + 3 wall-method tests + 1
-  provenance-gate test; verified before and after each change).
+- `python -m pytest tests/ -q` → **77 passed** (76 through chantier 51 +
+  1 dual-preset output-dir test, chantier 52; verified before and after
+  each change).
 - Real-HTTP smoke over the handler class (loopback server, same relative
   layout as the function bundle) → 17/17 checks PASS
   (`/home/z/my-project/scripts/sentinel_api_smoke.py`); plus live-HTTP
@@ -321,6 +391,11 @@ triggered to close the data gap left by the failed run.
   signature from Vitalcheffe".
 - GitHub API: 0 open issues/PRs; `git ls-remote` shows only
   `refs/heads/main` (no gh-pages branch — Pages = workflow artifact).
+- Chantier 52 build matrix (`npx vercel@68.6.0 build`, scratch
+  `.vercel/project.json`): framework null @ root → green; python @
+  root → green; python @ pipeline/ → the exact platform error,
+  byte-for-byte. Real-HTTP API smoke 17/17 re-run after the changes;
+  `validate_data.py` PASS.
 
 ## Findings not yet fixed (ranked)
 
@@ -355,40 +430,46 @@ triggered to close the data gap left by the failed run.
 - GitHub Actions history, check-runs, webhooks, Pages build status and
   commit verification ARE readable with the stored PAT (used by the chantier
   49 walls); unauthenticated calls rate-limit.
-- **Vercel build trigger (the one open blocker, chantier 49 wall-verified)**:
-  pushes to `main` produce NO Vercel build (zero webhooks on the repo —
-  confirmed via API on 2026-12-05; the Vercel MCP connection is additionally
-  **unauthorized for team `vitalcheffes-projects` (teamId
-  `team_ZNB45AtVRtolXVR0yj9D4Dsz`) — 403; the authorize-team-access flow is
-  the programmatic unblock, otherwise founder dashboard steps below)**.
-  Production probe results (2026-12-05): `harch-sentinel.vercel.app` → 404
-  DEPLOYMENT_NOT_FOUND; `-git-main-`/hash deployment URLs → 302 `Protected by
-  Vercel Authentication` (team-wide standard protection — harch-security's
-  `-git-` URLs are equally walled while its production is public, so this is
-  NOT sentinel-specific). Founder steps (dashboard): (1) harch-sentinel
-  project → Settings → Git → reconnect the repo so pushes auto-deploy like
-  harch-security; (2) Deployments → **Redeploy** the latest commit (expect
-  Ready in ~1 min, then `harch-sentinel.vercel.app`/`sentinel.harchsecurity.tech`
-  serve publicly and `/api/index` answers — production aliases are public on
-  this team, wall-verified via harch-security.vercel.app → 307 →
-  harchsecurity.tech); (3) Settings → Domains → attach
+- **Vercel build (the one open blocker — ROOT-CAUSED chantier 52;
+  founder dashboard fix required)**: the repo IS connected (the a33fef8
+  push auto-triggered a build), but every build fails
+  `PYTHON_ENTRYPOINT_NOT_FOUND` because the import set **Root Directory
+  = `pipeline/`** — the build runs inside pipeline/, where no entrypoint
+  can exist (see chantier 52 above). The repo side is now
+  dual-preset-ready and can do no more. The Vercel MCP connection
+  remains **unauthorized for team `vitalcheffes-projects` (teamId
+  `team_ZNB45AtVRtolXVR0yj9D4Dsz`) — 403** (re-verified 2026-12-05; once
+  the founder authorizes team access for the connection, project
+  settings become verifiable from this workspace).
+  Founder steps (dashboard — ALSO in docs/DEPLOYMENT.md):
+  (1) Settings → General → **Root Directory → `./` (repository root)**,
+  Save — THE fix; (2) Framework Preset → **Other** (recommended; Python
+  also builds green since chantier 52); (3) Deployments → **Redeploy**
+  (expect Ready ~1 min, then `harch-sentinel.vercel.app` serves and
+  `/api/index` answers); (4) Settings → Domains → attach
   `sentinel.harchsecurity.tech` (DNS already pointed at Vercel:
-  216.198.79.1 / 64.29.17.1 — the chantier-48 note claiming .65 was the root
-  domain's IP, corrected). The crypto-lab/docs/map subdomains are pointed but
-  not attached either: their project domains serve empty/DEPLOYMENT_NOT_FOUND.
+  216.198.79.1 / 64.29.17.1). The crypto-lab/docs/map subdomains are
+  pointed but not attached either — likely the same wrong-root imports
+  (check their Root Directory too).
 - Vercel build logs behind the dashboard are not readable from this
-  environment; the first build's failure is known from the founder dashboard
-  paste (PYTHON_ENTRYPOINT_NOT_FOUND — root cause removed in chantier 48).
+  environment; the a33fef8 failure log came from the founder dashboard
+  paste (PYTHON_ENTRYPOINT_NOT_FOUND — ROOT CAUSE FOUND chantier 52:
+  Root Directory = pipeline/, not the entrypoint; chantier 48's "root
+  cause removed" claim was wrong — it had fixed a second, latent defect
+  (the file-path entrypoint format) that would have surfaced as the
+  specific error variant only AFTER the root fix).
 
 ## Exact next steps (ranked)
 
-1. **Founder Vercel actions (unblocks the public API)**: (a) authorize the
-   Vercel connection for team `vitalcheffes-projects` (authorize-team-access
-   flow) OR dashboard: Settings → Git → reconnect the repo; (b) Redeploy the
-   latest commit (the chantier-49 hardened `api/index.py` — expect Ready, then
-   `/api/index` + all endpoints public); (c) attach
-   `sentinel.harchsecurity.tech` in Settings → Domains; (d) same for the
-   crypto ecosystem projects (empty deployments today).
+1. **Founder Vercel actions (unblocks the public API)**: (a) Settings →
+   General → **Root Directory → repository root** (THE fix — everything
+   else is secondary); (b) Framework Preset → Other (or leave Python —
+   both build green since chantier 52); (c) Deployments → Redeploy;
+   (d) attach `sentinel.harchsecurity.tech` in Settings → Domains;
+   (e) check the crypto ecosystem projects' Root Directory too (same
+   import era, likely the same wrong root); (f) optionally authorize
+   the Vercel connection for team `vitalcheffes-projects` so project
+   settings become verifiable from this workspace.
 2. After the next scheduled run (06:30 or 18:37 UTC — backup cron added in
    chantier 49), confirm the data commit is signed/Verified, the validator
    passed in the Actions log, and the Pages site serves the new edition

@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "buildCommand": "python3 site/build.py",
-  "outputDirectory": "dist",
+  "buildCommand": "python3 site/build.py public",
+  "outputDirectory": "public",
   "functions": {
     "api/index.py": {
       "includeFiles": "data/*.json",
-      "excludeFiles": "{dist/**,site/**,tests/**,docs/**,scripts/**,pipeline/**,data/records/**,data/observatory/**,data/reports/**,.github/**}",
+      "excludeFiles": "{dist/**,public/**,site/**,tests/**,docs/**,scripts/**,pipeline/**,data/records/**,data/observatory/**,data/reports/**,.github/**}",
       "maxDuration": 10
     }
   },
