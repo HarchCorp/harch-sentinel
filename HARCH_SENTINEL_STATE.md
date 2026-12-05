@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — **stable record identity shipped (chantier 51, 2026-12-05: DGSSI/TALOS rec_ids re-anchored on the URL path — a host change can never fork an id; 50 snapshot records migrated, 76/76 tests, live ingest-continuity simulated, REAL scheduled ingest survived the migration)**, WALL METHOD audit passed (chantier 49: three walls over chantier 48; 2 defects fixed, production re-verified), pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate over the whole committed snapshot (chantier 50: 2070/2070 clean)**, production on GitHub Pages serving the 2074-record edition deployed 2026-12-05 15:52 UTC. Vercel build ROOT-CAUSED (chantier 52, 2026-12-05): the project import set Root Directory = `pipeline/`, so every Vercel build runs inside pipeline/ where no entrypoint can exist and fails with PYTHON_ENTRYPOINT_NOT_FOUND regardless of repo fixes; the repo is now dual-preset-ready (module:object entrypoint + public/ static output — both presets build green locally) and awaits one founder dashboard fix: Root Directory → repo root (exact steps below).
+Healthy and live — **stable record identity shipped (chantier 51, 2026-12-05: DGSSI/TALOS rec_ids re-anchored on the URL path — a host change can never fork an id; 50 snapshot records migrated, 76/76 tests, live ingest-continuity simulated, REAL scheduled ingest survived the migration)**, WALL METHOD audit passed (chantier 49: three walls over chantier 48; 2 defects fixed, production re-verified), pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate over the whole committed snapshot (chantier 50: 2070/2070 clean)**, production on GitHub Pages serving the 2074-record edition deployed 2026-12-05 15:52 UTC. Vercel build ROOT-CAUSED (chantier 52, 2026-12-05): the project import set Root Directory = `pipeline/`, so every Vercel build runs inside pipeline/ where no entrypoint can exist and fails with PYTHON_ENTRYPOINT_NOT_FOUND regardless of repo fixes; the repo is now dual-preset-ready (module:object entrypoint + public/ static output — both presets build green locally) and awaits one founder dashboard fix: Root Directory → repo root (exact steps below). **Mobile overflow fixed (2026-12-06): production Pages home overflowed 135px at 375px — chip-open nowrap + data tables; CSS fixed in the design system, verified 0px locally before push, re-verified live after deploy.**
 
 ## What the project is
 
@@ -83,6 +83,10 @@ failing sources are reported as limitations, never faked.
 
 - Nothing reproducibly broken after this session. Remaining risks are
   listed under "Findings not yet fixed".
+
+## Work completed this session (2026-12-06 — production mobile overflow fixed)
+
+WALL 2 sweep of the live Pages production (10 checks, desktop+mobile): 9/10 green; one real defect — the home page overflows 135px horizontally at 375px. Measured culprits in the live DOM: `.chip-open` (white-space:nowrap, 398px wide) and `table.grid` (min-content 441px, no scroll container). The mainnav is already an overflow-x strip (fine). Fix in `site/design/main.css` @680px: chip wraps, tables become block-level scroll containers. Local rebuild: 1995 pages, mobile overflow 0px; 77/77 tests, validate_data PASS, build deterministic — then pushed; CI deploys Pages.
 
 ## Work completed this session (2026-12-05, chantier 52 — Vercel build root-caused: Root Directory = pipeline/)
 

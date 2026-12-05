@@ -259,6 +259,12 @@ footer.site .f-note { font-size: 12px; color: var(--ink-soft); margin-top: 12px;
   .kv .k { border-right: none; border-bottom: 1px solid var(--line); }
   .hide-sm { display: none; }
   table.grid { font-size: 12.5px; }
+  /* mobile overflow fixes: the open-source chip and data tables were the two
+     elements pushing document scrollWidth past the 375px viewport
+     (chip: nowrap 398px; table: min-content 441px) — measured in production
+     2026-12-06. The mainnav is already a horizontal-scroll strip. */
+  .chip-open { white-space: normal; letter-spacing: .08em; }
+  table.grid { display: block; overflow-x: auto; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat .v { font-size: 26px; }
 }
