@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — pipeline hardened (cold-store orphan bug fixed, snapshot-consistency gate in CI), **cross-run enrichment shipped (chantier 47: a KEV arrival now enriches the seeded NVD record instead of overwriting it; store made pure per publish)**, 53/53 tests green, production on GitHub Pages (last updated 2026-12-05).
+Healthy and live — pipeline hardened (cold-store orphan bug fixed, snapshot-consistency gate in CI), **cross-run enrichment shipped (chantier 47: a KEV arrival now enriches the seeded NVD record instead of overwriting it; store made pure per publish)**, **Vercel deployment repaired + public status API shipped (chantier 48: api/index.py — PYTHON_ENTRYPOINT_NOT_FOUND fixed)**, 68/68 tests green, production on GitHub Pages (last updated 2026-12-05).
 
 ## What the project is
 
@@ -38,8 +38,12 @@ failing sources are reported as limitations, never faked.
   pushed with GITHUB_TOKEN, which does NOT trigger ci — without the job
   every daily ingest left the site one data-generation stale; fixed
   2026-12-05). No `gh-pages` branch; Pages serves the workflow artifact.
-  Vercel root-domain path documented in `docs/DEPLOYMENT.md`
-  (`vercel.json` ready).
+- **Public API (Vercel)** — `api/index.py` (chantier 48): read-only status
+  API exposing the committed snapshot as JSON (`/api/index`, `/stats`,
+  `/recent`, `/record?id=`, `/sources`, `/limitations`, `/health`);
+  doubles as the Python entrypoint the auto-detected Vercel Python preset
+  requires. 503-with-reason when the bundle lacks a data file; never
+  fabricated. CORS `*`, 5-min cache.
 - **Validation** — `pipeline/sentinel/validate.py` (gate R1–R7 for
   fresh records), `scripts/validate_data.py` (committed-snapshot gate:
   records ↔ index ↔ stats), both wired into CI and into
@@ -76,7 +80,41 @@ failing sources are reported as limitations, never faked.
 - Nothing reproducibly broken after this session. Remaining risks are
   listed under "Findings not yet fixed".
 
-## Work completed this session (2026-12-05, chantier 47 — roadmap rank 7)
+## Work completed this session (2026-12-05, chantier 48 — Vercel build + public API)
+
+Trigger: the first Vercel deployment of the imported project failed
+  (2026-12-05 23:30 UTC, commit d8a2c7f):
+  `PYTHON_ENTRYPOINT_NOT_FOUND` — Vercel auto-detects Python from the
+  repo's .py files and demands a Python entrypoint; the repo had none
+  (pure static-site build). Fixed by shipping the entrypoint as a real
+  product surface instead of a stub:
+
+1. **`api/index.py` — Harch Sentinel public status API**: a read-only
+   JSON function (BaseHTTPRequestHandler, same pattern as the proven
+   harch-security production functions) exposing the committed snapshot
+   — service card (edition, counts, buckets), `recent` (limit 1–200,
+   filters kind/source/bucket), `record?id=`, `stats`, `sources`,
+   `limitations`, `health`. Honesty preserved: a missing bundle file
+   answers 503 with the reason, never fabricated data; 405 on writes;
+   CORS `*`; 5-min cache.
+2. **`vercel.json`** — kept `buildCommand`/`outputDirectory` (static site
+   from the same deterministic build) + added `functions.api/index.py`
+   (`includeFiles: data/*.json` bundles the published snapshot's
+   top-level JSONs; `excludeFiles` keeps records/observatory/reports/
+   pipeline/tests out of the bundle) + `cleanUrls`, mirroring the
+   production harch-security deployment shape on the same platform.
+3. **Tests**: `tests/test_api_index.py` (15 tests — card, mount variants,
+   verbatim endpoints, ordering, limit parsing, filters, 404/400, and the
+   503 honesty path with a missing data dir); suite 53 → 68.
+4. **Docs**: `docs/DEPLOYMENT.md` rewritten (Vercel live section + API
+   table), README updated (API row, 68 tests, Vercel automation entry).
+
+Verified locally: 68/68 tests; real-HTTP smoke of the actual handler
+   class (17/17 checks — statuses, verbatim stats, ordering, CORS,
+   content-type); build determinism byte-identical (1964 pages);
+   `scripts/validate_data.py` PASS. Live deployment verified post-push.
+
+## Work completed in the previous session (2026-12-05, chantier 47 — roadmap rank 7)
 
 Trigger: the 2026-12-04 15:14 UTC ingest run **failed at the test step**
 (`test_partial_outage_still_publishes`: 1965 foreign record ids leaked
@@ -138,8 +176,11 @@ triggered to close the data gap left by the failed run.
 
 ## Tests & verification
 
-- `python -m pytest tests/ -q` → **53 passed** (44 + 9 cross-run/store-purity
-  vectors; verified before and after each change).
+- `python -m pytest tests/ -q` → **68 passed** (53 + 15 API vectors;
+  verified before and after each change).
+- Real-HTTP smoke over the handler class (loopback server, same relative
+  layout as the function bundle) → 17/17 checks PASS
+  (`/home/z/my-project/scripts/sentinel_api_smoke.py`).
 - `python3 scripts/validate_data.py` → **PASS** (1964/1964/0/0/0/0 on the
   committed snapshot; 2053/2053 on the e2e scratch run).
 - `python3 site/build.py` twice → identical bytes ("deterministic OK",

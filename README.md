@@ -36,7 +36,8 @@
 | Scoring | deterministic, decomposable priority | `pipeline/sentinel/scoring.py` |
 | Store | SQLite working memory + JSON published truth | `pipeline/sentinel/store.py` → `data/records/` |
 | Site | static generator, own design system "Vigie" | `site/build.py` → `dist/` |
-| Tests | 44 checks: adapters, scoring, validation, publish continuity, build integrity | `tests/` |
+| Public API | read-only status API (Vercel function) | `api/index.py` |
+| Tests | 68 checks: adapters, scoring, validation, publish continuity, build integrity, API | `tests/` |
 | Data validation | committed snapshot gate: records ↔ index ↔ stats | `scripts/validate_data.py` |
 
 Decisions are recorded in [docs/adr/](docs/adr/) (S001–S004). Editorial
@@ -57,7 +58,7 @@ cd pipeline && pip install -e ".[test]"
 python3 -m sentinel.cli run      # full cycle: ingest → validate → publish
 python3 site/build.py            # render dist/ from the snapshot
 python3 scripts/validate_data.py # gate: records ↔ index ↔ stats
-python3 -m pytest tests/ -q      # 44 tests
+python3 -m pytest tests/ -q      # 68 tests
 ```
 
 ## Automation
@@ -70,6 +71,9 @@ python3 -m pytest tests/ -q      # 44 tests
   https://harchcorp.github.io/harch-sentinel/) — the build takes
   `BASE_PATH` so the same code also serves the Vercel custom domain
   root later (`docs/DEPLOYMENT.md`).
+- **Vercel** (imported project, 2026-12-05): the same static build plus a
+  read-only public status API at `/api/index` (`api/index.py`, see
+  `docs/DEPLOYMENT.md` for the endpoint table).
 
 ## Sources & licensing
 
