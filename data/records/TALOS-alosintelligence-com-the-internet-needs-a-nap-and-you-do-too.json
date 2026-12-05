@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-04T20:19:57Z"
+   "ts": "2026-12-05T15:03:11Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 10,
  "priority_reasons": [
-  "published 15 day(s) ago"
+  "published 16 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-11-19",
-  "retrieved_at": "2026-12-04T20:19:55Z",
+  "retrieved_at": "2026-12-05T15:03:09Z",
   "url": "https://blog.talosintelligence.com/the-internet-needs-a-nap-and-you-do-too/"
  },
  "ransomware_use": null,

@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-04T20:19:57Z"
+   "ts": "2026-12-05T15:03:11Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 15,
  "priority_reasons": [
-  "published 3 day(s) ago"
+  "published 4 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "etalab-2.0",
   "name": "cert-fr",
   "published": "2026-12-01",
-  "retrieved_at": "2026-12-04T20:19:55Z",
+  "retrieved_at": "2026-12-05T15:03:09Z",
   "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1651/"
  },
  "ransomware_use": null,
