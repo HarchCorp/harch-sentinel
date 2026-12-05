@@ -70,3 +70,50 @@ def test_dgssi_structure_change_detected(monkeypatch):
     import pytest
     with pytest.raises(ValueError):
         dgssi.ingest()
+
+
+# --- stable rec_id derivation (ADR-S003, chantier 51) ----------------------
+
+def test_rec_id_host_invariant():
+    """The id must anchor on the URL path, never the host: a host change
+    (www. <-> bare, http -> https) must not fork the id."""
+    from sentinel.sources.ids import slug_rec_id
+    a = slug_rec_id("DGSSI", "https://www.dgssi.gov.ma/fr/bulletins/vuln-x-1")
+    b = slug_rec_id("DGSSI", "http://dgssi.gov.ma/fr/bulletins/vuln-x-1")
+    assert a == b == "DGSSI-vuln-x-1"
+
+
+def test_rec_id_no_host_junk():
+    """The id must be the bulletin slug only — no host, no mid-word
+    truncation fragments (the old whole-URL last-60-chars disease)."""
+    from sentinel.sources.ids import slug_rec_id
+    rid = slug_rec_id("DGSSI",
+                      "https://www.dgssi.gov.ma/fr/bulletins/"
+                      "vulnerabilite-dans-apache-struts-1")
+    assert rid == "DGSSI-vulnerabilite-dans-apache-struts-1"
+    assert "dgssi-gov" not in rid and "fr-bulletins" not in rid
+
+
+def test_rec_id_collision_fails_closed():
+    """Two distinct URLs mapping to one id must stop the run, never
+    silently merge ("newest retrieval wins" would drop a bulletin)."""
+    import pytest
+    from sentinel.sources.ids import assert_unique, slug_rec_id
+    with pytest.raises(ValueError):
+        assert_unique(["DGSSI-x", "DGSSI-x"],
+                      ["https://a.gov.ma/b/x", "https://b.gov.ma/c/x"])
+    with pytest.raises(ValueError):
+        slug_rec_id("DGSSI", "https://www.dgssi.gov.ma/")  # no path
+
+
+def test_dgssi_ingest_ids_are_path_slugs(dgssi_text, monkeypatch):
+    """End-to-end: the adapter's emitted ids are host-free path slugs
+    and internally unique."""
+    monkeypatch.setattr(dgssi, "fetch", lambda *a, **k: dgssi_text)
+    recs = dgssi.ingest()
+    ids = [r.rec_id for r in recs]
+    assert ids == [
+        "DGSSI-vulnerabilite-affectant-des-produits-atlassian",
+        "DGSSI-vulnerabilites-dans-salt",
+        "DGSSI-vulnerabilites-affectant-watchguard-endpoint-security",
+    ]

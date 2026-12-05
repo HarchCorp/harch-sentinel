@@ -13,6 +13,7 @@ from .. import rss
 from ..http import fetch
 from ..records import IntelRecord, Provenance, utcnow
 from .certfr import _pubdate_to_iso
+from .ids import assert_unique, slug_rec_id
 
 FEED_URL = "https://blog.talosintelligence.com/rss/"
 SOURCE_ID = "cisco-talos"
@@ -25,9 +26,8 @@ def ingest(limit: int = 10) -> list[IntelRecord]:
         link = it.get("link", "")
         if not link:
             continue
-        slug = re.sub(r"[^a-z0-9]+", "-", link.lower()).strip("-")[-60:]
         out.append(IntelRecord(
-            rec_id="TALOS-" + slug,
+            rec_id=slug_rec_id("TALOS", link),
             rtype="publication",
             title=it.get("title", "").strip(),
             summary="Research publication by Cisco Talos — follow the source link. "
@@ -44,4 +44,5 @@ def ingest(limit: int = 10) -> list[IntelRecord]:
             tags=["talos", "research"] + [c for c in [it.get("category")] if c],
             references=[link],
         ))
+    assert_unique([r.rec_id for r in out], [r.provenance.url for r in out])
     return out

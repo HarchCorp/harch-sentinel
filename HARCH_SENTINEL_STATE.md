@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — **WALL METHOD audit passed (chantier 49, 2026-12-05: three walls executed against everything delivered in chantier 48; 2 real defects found and fixed, 1 hardening applied, production re-verified)**, pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate now runs over the whole committed snapshot (chantier 50: 2070/2070 clean)**, 72/72 tests green, production on GitHub Pages serving the 2070-record edition deployed 2026-12-05 15:03 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
+Healthy and live — **stable record identity shipped (chantier 51, 2026-12-05: DGSSI/TALOS rec_ids re-anchored on the URL path — a host change can never fork an id; 44 snapshot records migrated, 76/76 tests, live ingest-continuity simulated)**, WALL METHOD audit passed (chantier 49: three walls over chantier 48; 2 defects fixed, production re-verified), pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate over the whole committed snapshot (chantier 50: 2070/2070 clean)**, production on GitHub Pages serving the 2070-record edition deployed 2026-12-05 15:03 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
 
 ## What the project is
 
@@ -79,6 +79,38 @@ failing sources are reported as limitations, never faked.
 
 - Nothing reproducibly broken after this session. Remaining risks are
   listed under "Findings not yet fixed".
+
+## Work completed this session (2026-12-05, chantier 51 — stable record identity, DGSSI rec_id)
+
+The DGSSI adapter derived rec_ids by slugging the WHOLE URL and keeping the
+last 60 characters — host included. Two live consequences in the committed
+snapshot: (a) every DGSSI id was a mid-word truncated fragment embedding
+host junk (`DGSSI-ov-ma-fr-bulletins-…`, `DGSSI-erabilites-critiques-…`),
+displayed on the production Advisories page; (b) structural instability —
+the id anchored on the END of the URL, so any host-form change (www. ↔ bare,
+http → https) or path-prefix move would silently fork every id, accumulating
+a duplicate record per bulletin (the old id's file never leaves the
+snapshot), while two distinct bulletins sharing a truncated tail would
+silently merge via normalize's "newest retrieval wins". Talos had the
+identical disease (found during this investigation). CERT-FR is immune
+(extracts the canonical CERTFR-… reference from the path).
+
+Fixed (ADR-S003, `pipeline/sentinel/sources/ids.py`): the id now derives from
+the URL PATH's last segment — the CMS item slug, per-site unique (DGSSI's
+own -0/-1/-2 disambiguation suffixes prove it) — capped at 80 chars,
+fail-closed on collisions (`assert_unique`: two distinct URLs → one id
+aborts the run instead of silently merging). Both adapters rewired.
+Snapshot migrated (`scripts/migrate_rec_ids.py`, idempotent, git-mv +
+index.json remap): 44 records (34 DGSSI + 10 TALOS; one DGSSI id was already
+collision-stable). 4 new regression tests (host-invariance, no host junk,
+fail-closed collision, end-to-end adapter ids). Suite 72 → **76**.
+
+Verification: validator PASS 2070/2070 (R1–R6 clean over the migrated
+snapshot), site rebuilt (1991 pages), and LIVE ingest-continuity
+simulation — a real DGSSI page fetch + a real Talos feed fetch under the
+new derivation, merged into the migrated snapshot via
+`normalize.merge_cross_run`: 45 seeded + fresh windows → 45 records, zero
+duplicates resurrected, zero lost.
 
 ## Work completed this session (2026-12-05, chantier 50 — R1–R6 gate over the committed snapshot)
 

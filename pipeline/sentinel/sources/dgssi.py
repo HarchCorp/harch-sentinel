@@ -16,6 +16,7 @@ import re
 
 from ..http import fetch
 from ..records import IntelRecord, Provenance, utcnow
+from .ids import assert_unique, slug_rec_id
 
 PAGE_URL = "https://www.dgssi.gov.ma/fr/bulletins/"
 SOURCE_ID = "dgssi-ma"
@@ -36,6 +37,13 @@ def _fr_date_to_iso(d: str) -> str:
     return ""
 
 
+def _rec_id(url: str) -> str:
+    """Stable id from the URL *path*'s last segment (the bulletin slug),
+    never from the host — see sources/ids.py (ADR-S003). The old whole-URL
+    derivation baked the host into every id and truncated mid-word."""
+    return slug_rec_id("DGSSI", url)
+
+
 def ingest(limit: int = 25) -> list[IntelRecord]:
     html = fetch(PAGE_URL, timeout=90)
     items = _ITEM.findall(html)
@@ -52,9 +60,8 @@ def ingest(limit: int = 25) -> list[IntelRecord]:
         if url in seen:
             continue
         seen.add(url)
-        slug = re.sub(r"[^a-z0-9]+", "-", url.lower()).strip("-")[-60:]
         out.append(IntelRecord(
-            rec_id="DGSSI-" + slug,
+            rec_id=_rec_id(url),
             rtype="advisory",
             title=title,
             summary="Bulletin de sécurité publié par la DGSSI (Maroc) — "
@@ -74,4 +81,5 @@ def ingest(limit: int = 25) -> list[IntelRecord]:
         ))
         if len(out) >= limit:
             break
+    assert_unique([r.rec_id for r in out], [r.provenance.url for r in out])
     return out

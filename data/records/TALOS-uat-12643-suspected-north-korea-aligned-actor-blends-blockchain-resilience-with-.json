@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-05T15:03:11Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "published 17 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "link-only",
+  "name": "cisco-talos",
+  "published": "2026-11-18",
+  "retrieved_at": "2026-12-05T15:03:09Z",
+  "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+ },
+ "ransomware_use": null,
+ "rec_id": "TALOS-uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-",
+ "references": [
+  "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "publication",
+ "summary": "Research publication by Cisco Talos — follow the source link. Indexed bibliographic line only (copyrighted content).",
+ "summary_origin": "derived",
+ "tags": [
+  "talos",
+  "research",
+  "Threat Spotlight"
+ ],
+ "title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing"
+}

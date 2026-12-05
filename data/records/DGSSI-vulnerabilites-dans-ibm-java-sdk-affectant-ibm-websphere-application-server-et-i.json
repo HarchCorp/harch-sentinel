@@ -1,0 +1,52 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-05T15:03:11Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 25,
+ "priority_reasons": [
+  "published 3 day(s) ago",
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "dgssi-terms",
+  "name": "dgssi-ma",
+  "published": "2026-12-02",
+  "retrieved_at": "2026-12-05T15:03:11Z",
+  "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-dans-ibm-java-sdk-affectant-ibm-websphere-application-server-et-ibm-0"
+ },
+ "ransomware_use": null,
+ "rec_id": "DGSSI-vulnerabilites-dans-ibm-java-sdk-affectant-ibm-websphere-application-server-et-i",
+ "references": [
+  "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-dans-ibm-java-sdk-affectant-ibm-websphere-application-server-et-ibm-0",
+  "https://www.dgssi.gov.ma/fr/bulletins/"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Bulletin de sécurité publié par la DGSSI (Maroc) — suivre le lien source pour le détail complet.",
+ "summary_origin": "derived",
+ "tags": [
+  "dgssi",
+  "morocco",
+  "bulletin",
+  "fr"
+ ],
+ "title": "Vulnérabilités dans IBM Java SDK affectant IBM WebSphere Application Server et IBM WebSphere Application Server Liberty"
+}
