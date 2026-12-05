@@ -5,8 +5,10 @@ Rules (ADR-S003 — stable record identity):
   never on the host or the scheme — a host change (www. ↔ bare,
   http → https) must not fork a single id;
 - the slug is normalized (lowercase, non-alphanumerics → "-") and capped
-  at 80 chars (cap BEFORE truncating, so a cap change is a one-time
-  migration, and slugs this long do not occur in practice);
+  at 120 chars (headroom: the longest slug observed to date is 101 —
+  WordPress slugs this long are already exceptional; a cap change is a
+  one-time migration and truncation collisions are caught by
+  assert_unique below, never silent);
 - fail-closed on collisions: two distinct URLs mapping to one id is an
   error, never a silent merge ("newest retrieval wins" in normalize
   would otherwise drop one bulletin without a trace).
@@ -20,7 +22,7 @@ from __future__ import annotations
 
 import re
 
-MAX_SLUG = 80
+MAX_SLUG = 120  # longest real slug seen to date: 101 chars; headroom for CMS verbosity
 
 
 def slug_rec_id(prefix: str, url: str) -> str:

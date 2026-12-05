@@ -12,6 +12,7 @@ import datetime as dt
 from .. import rss
 from ..http import fetch
 from ..records import IntelRecord, Provenance, utcnow
+from .ids import slug_rec_id
 
 FEED_URL = "https://www.cert.cyber.gouv.fr/feed/"
 SOURCE_ID = "cert-fr"
@@ -34,7 +35,10 @@ def _ref_from_link(link: str) -> str:
     m = re.search(r"(CERTFR-\d{4}-(?:ALE|AVI|ACT)-\d+)", link, re.I)
     if m:
         return m.group(1).upper()
-    return "CERTFR-" + re.sub(r"[^a-z0-9]+", "-", link.lower())[-40:]
+    # Fallback for a link without the canonical reference: path-anchored
+    # slug (ADR-S003) — never the host-baked whole-URL slug that made
+    # DGSSI/TALOS ids unstable (chantier 51).
+    return slug_rec_id("CERTFR", link)
 
 
 def _kind(link: str) -> str:

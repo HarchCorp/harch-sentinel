@@ -15,22 +15,22 @@
  ],
  "kev_date_added": null,
  "kev_due": null,
- "priority": 15,
+ "priority": 10,
  "priority_reasons": [
-  "published 2 day(s) ago"
+  "published 17 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "link-only",
   "name": "cisco-talos",
-  "published": "2026-12-03",
+  "published": "2026-11-18",
   "retrieved_at": "2026-12-05T15:52:38Z",
-  "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
+  "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
  },
  "ransomware_use": null,
- "rec_id": "TALOS-countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chai",
+ "rec_id": "TALOS-uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing",
  "references": [
-  "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
+  "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
  ],
  "region": [],
  "remediation": null,
@@ -43,5 +43,5 @@
   "research",
   "Threat Spotlight"
  ],
- "title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain"
+ "title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing"
 }

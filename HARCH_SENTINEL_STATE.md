@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — **stable record identity shipped (chantier 51, 2026-12-05: DGSSI/TALOS rec_ids re-anchored on the URL path — a host change can never fork an id; 44 snapshot records migrated, 76/76 tests, live ingest-continuity simulated)**, WALL METHOD audit passed (chantier 49: three walls over chantier 48; 2 defects fixed, production re-verified), pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate over the whole committed snapshot (chantier 50: 2070/2070 clean)**, production on GitHub Pages serving the 2070-record edition deployed 2026-12-05 15:03 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
+Healthy and live — **stable record identity shipped (chantier 51, 2026-12-05: DGSSI/TALOS rec_ids re-anchored on the URL path — a host change can never fork an id; 50 snapshot records migrated, 76/76 tests, live ingest-continuity simulated, REAL scheduled ingest survived the migration)**, WALL METHOD audit passed (chantier 49: three walls over chantier 48; 2 defects fixed, production re-verified), pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate over the whole committed snapshot (chantier 50: 2070/2070 clean)**, production on GitHub Pages serving the 2074-record edition deployed 2026-12-05 15:52 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
 
 ## What the project is
 
@@ -111,6 +111,19 @@ simulation — a real DGSSI page fetch + a real Talos feed fetch under the
 new derivation, merged into the migrated snapshot via
 `normalize.merge_cross_run`: 45 seeded + fresh windows → 45 records, zero
 duplicates resurrected, zero lost.
+
+**WALL METHOD audit of chantier 51 (same day, before this state entry was
+finalized): three additional findings, all fixed.**
+(1) The 80-char slug cap still truncated 6 records with tails of 81–101
+chars (mid-slug truncation, unstable across any future cap change) — cap
+raised to 120 (longest observed tail: 101), the 6 ids re-migrated to full
+slugs. (2) CERT-FR's fallback id (links without a canonical CERTFR- ref)
+had the same whole-URL disease — rerouted through `slug_rec_id`; the
+canonical-ref path (all 37 real records) is untouched. (3) The real
+15:52 UTC scheduled ingest ran against the migrated snapshot and PASSED
+end-to-end: 2074 records committed, R1–R6 clean, deploy-pages green,
+production search index serves 2074 ids with zero host junk and zero
+duplicates — the migration survived first contact with production.
 
 ## Work completed this session (2026-12-05, chantier 50 — R1–R6 gate over the committed snapshot)
 
