@@ -1,0 +1,12 @@
+[project]
+name = "harch-sentinel"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+# Vercel Python runtime — the builder does NOT pick up a bare api/ directory
+# on this platform (live-verified on harch-security, chantier 36: 404 before /
+# 200 after adding this exact setting). api/index.py is both the required
+# Python entrypoint and the public status API (chantier 48).
+[tool.vercel]
+entrypoint = "api/index.py:handler"
