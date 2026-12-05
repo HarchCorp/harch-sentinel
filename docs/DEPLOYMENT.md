@@ -79,5 +79,5 @@ python3 -m sentinel.cli run              # ingest + validate + publish
 python3 site/build.py                    # build dist/ (root domain layout)
 BASE_PATH=/harch-sentinel python3 site/build.py   # Pages layout
 python3 -m http.server 8090 -d dist      # serve locally
-python3 -m pytest tests/ -q              # full test suite (71 tests)
+python3 -m pytest tests/ -q              # full test suite (72 tests)
 ```

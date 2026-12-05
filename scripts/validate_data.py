@@ -10,6 +10,12 @@ Checks the published truth end-to-end, read-only, no network, stdlib only:
      no orphan files, per-field consistency (title/type/class/priority/
      source/date/url)
   4. data/stats.json matches reality
+  5. the pipeline review gate R1–R6 (ADR-S002, pipeline/sentinel/
+     validate.py) runs over every committed record — the same rules fresh
+     records face at ingest time. Before chantier 49 the committed snapshot
+     was only schema/index/stats-checked: a hand-edited or merge-damaged
+     record could carry a provenance violation nobody would catch
+     (state file finding 5).
 
 Run it from anywhere:
     python3 scripts/validate_data.py        # exit 0 = clean, 1 = violations
@@ -219,6 +225,30 @@ def validate_stats(records: dict, index_len: int,
     return errors
 
 
+def validate_provenance(records: dict, sources_path: str = None) -> tuple[list, int]:
+    """Run the pipeline review gate R1–R6 (ADR-S002) over every committed
+    record. Returns (errors, n_records_checked). Fail-closed: a missing
+    register or an unimportable gate is itself an error."""
+    if sources_path is None:
+        sources_path = os.path.join(DATA, "sources.json")
+    if not os.path.exists(sources_path):
+        return [f"R-GATE: sources register missing ({sources_path}) — "
+                "R1 cannot be verified"], 0
+    sys.path.insert(0, os.path.join(REPO, "pipeline"))
+    try:
+        from sentinel.records import IntelRecord
+        from sentinel.validate import validate_records as gate
+    except Exception as e:  # noqa: BLE001
+        return [f"R-GATE: pipeline validator not importable ({e})"], 0
+    try:
+        register = json.load(open(sources_path, encoding="utf-8"))
+        recs = [IntelRecord.from_dict(d) for d in records.values()]
+    except Exception as e:  # noqa: BLE001
+        return [f"R-GATE: snapshot/register unreadable ({e})"], 0
+    errors = [f"R-GATE {e}" for e in gate(recs, register)]
+    return errors, len(recs)
+
+
 def main() -> int:
     records, errors = validate_records_dir()
     _items, obs_errors = validate_observatory()
@@ -227,6 +257,8 @@ def main() -> int:
     index = _index(idx_path)
     errors += validate_index(records, index, idx_path)
     errors += validate_stats(records, len(index))
+    gate_errors, gate_n = validate_provenance(records)
+    errors += gate_errors
 
     by_src: dict[str, int] = {}
     for d in records.values():
@@ -236,6 +268,7 @@ def main() -> int:
     print("== harch-sentinel data snapshot validation ==")
     print(f"record files       : {len(records)}")
     print(f"index.json entries : {len(index)}")
+    print(f"provenance gate    : R1–R6 over {gate_n} committed records")
     print(f"sources            : {by_src}")
     if errors:
         print(f"FAIL — {len(errors)} violation(s):")

@@ -2,7 +2,7 @@
 
 ## Status
 
-Healthy and live — **WALL METHOD audit passed (chantier 49, 2026-12-05: three walls executed against everything delivered in chantier 48; 2 real defects found and fixed, 1 hardening applied, production re-verified)**, pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), 71/71 tests green, production on GitHub Pages serving the 2070-record edition deployed 2026-12-05 15:03 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
+Healthy and live — **WALL METHOD audit passed (chantier 49, 2026-12-05: three walls executed against everything delivered in chantier 48; 2 real defects found and fixed, 1 hardening applied, production re-verified)**, pipeline hardened, cross-run enrichment shipped, Vercel build fixed in-repo + public status API shipped (chantier 48), **R1–R6 provenance gate now runs over the whole committed snapshot (chantier 50: 2070/2070 clean)**, 72/72 tests green, production on GitHub Pages serving the 2070-record edition deployed 2026-12-05 15:03 UTC. Vercel deployment still awaiting founder dashboard action (exact steps below).
 
 ## What the project is
 
@@ -79,6 +79,21 @@ failing sources are reported as limitations, never faked.
 
 - Nothing reproducibly broken after this session. Remaining risks are
   listed under "Findings not yet fixed".
+
+## Work completed this session (2026-12-05, chantier 50 — R1–R6 gate over the committed snapshot)
+
+State-file finding 5 (ranked next): the committed-snapshot validator covered
+schema/index/stats but NOT the pipeline provenance gate — a hand-edited or
+merge-damaged record could carry an R1–R6 violation nobody would catch.
+Fixed: `scripts/validate_data.py::validate_provenance()` converts every
+committed record through `IntelRecord.from_dict` and runs the full pipeline
+gate (`pipeline/sentinel/validate.py::validate_records`) — fail-closed on a
+missing sources register or unimportable gate. Wired into CI + the ingest
+workflow (both already call the script). New test
+`test_validator_runs_provenance_gate` (R1 unknown-source + R4 same-domain
+corroboration caught, clean pass + fail-closed verified). Result on the real
+snapshot: **R1–R6 over 2070 committed records, zero violations** — the
+published truth is genuinely gate-clean. Suite 71 → **72**.
 
 ## Work completed this session (2026-12-05, chantier 49 — WALL METHOD: three walls over chantier 48)
 
@@ -242,8 +257,8 @@ triggered to close the data gap left by the failed run.
 
 ## Tests & verification
 
-- `python -m pytest tests/ -q` → **71 passed** (68 + 3 wall-method tests;
-  verified before and after each change).
+- `python -m pytest tests/ -q` → **72 passed** (68 + 3 wall-method tests + 1
+  provenance-gate test; verified before and after each change).
 - Real-HTTP smoke over the handler class (loopback server, same relative
   layout as the function bundle) → 17/17 checks PASS
   (`/home/z/my-project/scripts/sentinel_api_smoke.py`); plus live-HTTP
@@ -279,9 +294,12 @@ triggered to close the data gap left by the failed run.
 4. **Scoring timezone**: `scoring._days_ago` uses `dt.date.today()`
    (local runner date, UTC on GitHub runners) — fine in CI, slightly
    off by a day near midnight in non-UTC local runs.
-5. **Ingestion doesn't run the R1–R7 gate over the seeded snapshot**
-   (only fresh records); the committed-snapshot validator covers
-   schema/index/stats but not the full provenance gate R1–R6.
+5. ~~Ingestion doesn't run the R1–R7 gate over the seeded snapshot~~
+   **DONE (2026-12-05, chantier 50)**: `scripts/validate_data.py` now runs
+   the full pipeline review gate R1–R6 (ADR-S002) over every committed
+   record (fail-closed on a missing register or unimportable gate), wired
+   into CI and the ingest workflow — 2070/2070 records clean on 2026-12-05.
+   (R7 report frontmatter already runs there via the pipeline gate.)
 6. **`feed.xml` non-vulnerability entries link to the site root**
    (build.py `build_feed`) instead of the record page — cosmetic.
 7. History arrays grow by one "published" entry per record per daily
@@ -331,7 +349,7 @@ triggered to close the data gap left by the failed run.
    passed in the Actions log, and the Pages site serves the new edition
    (observed live and healthy on 2026-12-05 for dispatch run 47533911812).
 3. Add R1–R6 provenance checks over the full snapshot to
-   `scripts/validate_data.py` (finding 5).
+   `scripts/validate_data.py` ~~(finding 5)~~ **DONE (chantier 50)**.
 4. Stabilize DGSSI rec_ids (finding 3): derive from the bulletin URL
    without the trailing numeric index, or dedup by provenance.url.
 5. Optional: alert on total-source outages (Actions notification or a

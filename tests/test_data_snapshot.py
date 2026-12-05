@@ -85,6 +85,38 @@ def test_validator_catches_divergence(tmp_path):
     assert "STATS total=999" in joined  # counts must match reality
 
 
+def test_validator_runs_provenance_gate(tmp_path):
+    """The R1–R6 review gate (ADR-S002) runs over committed records: an
+    unknown source id (R1) and a corroborated record without independent
+    corroboration (R4) must both be caught."""
+    bad_source = _record("X1")
+    bad_source["provenance"] = dict(bad_source["provenance"],
+                                    name="no-such-source")
+    same_domain = _record("X2", classification="corroborated",
+                          corroboration=[{"name": "cert-fr",
+                                           "url": "https://www.cert.cyber.gouv.fr/same",
+                                           "published": "2026-12-01"}])
+    records = {"X1": bad_source, "X2": same_domain}
+    register_path = tmp_path / "sources.json"
+    register_path.write_text(json.dumps(
+        {"sources": [{"id": "cert-fr"}]}), encoding="utf-8")
+
+    errors, n = validate_data.validate_provenance(records, str(register_path))
+    joined = "\n".join(errors)
+    assert n == 2
+    assert "[R1] X1" in joined or "R1] X1" in joined  # unknown source id
+    assert "[R4] X2" in joined or "R4] X2" in joined  # no independent domain
+
+    # a clean record against the same register passes the gate
+    good = {"A": _record("A")}
+    errors, n = validate_data.validate_provenance(good, str(register_path))
+    assert errors == [] and n == 1
+
+    # fail-closed: a missing register is itself an error
+    errors, n = validate_data.validate_provenance(good, str(tmp_path / "absent.json"))
+    assert errors and "R-GATE" in errors[0] and n == 0
+
+
 def test_validator_catches_schema_drift(tmp_path):
     recs = tmp_path / "records"
     recs.mkdir()
