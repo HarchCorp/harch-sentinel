@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-07T20:05:12Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 5,
+ "priority_reasons": [
+  "published 47 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-10-21",
+  "retrieved_at": "2026-12-07T20:05:09Z",
+  "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-ALE-014",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "**[Mise à jour du 26 octobre 2026]** Le 23 octobre 2026, PHP a publié un avis de sécurité concernant la vulnérabilité CVE-2026-115560. Celle-ci permet une exécution de code arbitraire à distance. L'éditeur estime que les conditions d'exploitation exigent une combinaison d'options de configuration...",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "alert",
+  "france"
+ ],
+ "title": "[Màj] Multiples vulnérabilités dans PHP (21 octobre 2026)"
+}

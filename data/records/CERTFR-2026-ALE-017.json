@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-07T20:05:12Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "published 19 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-11-18",
+  "retrieved_at": "2026-12-07T20:05:09Z",
+  "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-ALE-017",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Le 18 novembre 2026, F5 a publié deux avis de sécurité concernant les vulnérabilités CVE-2026-123633 et CVE-2026-123007. Celles-ci affectent NGINX Open Source et NGINX Plus permettent à un attaquant non authentifié d'exécuter du code à distance, en utilisant le protocole HTTP en version 2. Le...",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "alert",
+  "france"
+ ],
+ "title": "Multiples vulnérabilités dans F5 NGINX (18 novembre 2026)"
+}

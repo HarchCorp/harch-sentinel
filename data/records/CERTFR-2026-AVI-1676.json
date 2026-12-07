@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-07T20:05:12Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 15,
+ "priority_reasons": [
+  "published 3 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-04",
+  "retrieved_at": "2026-12-07T20:05:09Z",
+  "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1676/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-AVI-1676",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1676/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "De multiples vulnérabilités ont été découvertes dans le noyau Linux de SUSE. Certaines d'entre elles permettent à un attaquant de provoquer une élévation de privilèges, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "advisory",
+  "france"
+ ],
+ "title": "Multiples vulnérabilités dans le noyau Linux de SUSE (04 décembre 2026)"
+}
