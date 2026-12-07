@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-06T15:54:23Z"
+   "ts": "2026-12-07T00:34:40Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 10,
  "priority_reasons": [
-  "published 11 day(s) ago"
+  "published 12 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-11-25",
-  "retrieved_at": "2026-12-06T15:54:21Z",
+  "retrieved_at": "2026-12-07T00:34:38Z",
   "url": "https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/"
  },
  "ransomware_use": null,

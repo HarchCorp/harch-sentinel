@@ -10,14 +10,14 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-06T15:54:23Z"
+   "ts": "2026-12-07T00:34:40Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 25,
  "priority_reasons": [
-  "published 2 day(s) ago",
+  "published 3 day(s) ago",
   "documented regional relevance: MA"
  ],
  "products": [],
@@ -25,7 +25,7 @@
   "license_id": "dgssi-terms",
   "name": "dgssi-ma",
   "published": "2026-12-04",
-  "retrieved_at": "2026-12-06T15:54:23Z",
+  "retrieved_at": "2026-12-07T00:34:39Z",
   "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-critiques-dans-microsoft-azure-3"
  },
  "ransomware_use": null,
