@@ -10,7 +10,7 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-09T03:54:51Z"
+   "ts": "2026-12-09T21:33:01Z"
   }
  ],
  "kev_date_added": null,
@@ -24,7 +24,7 @@
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-11-18",
-  "retrieved_at": "2026-12-09T03:54:49Z",
+  "retrieved_at": "2026-12-09T21:32:59Z",
   "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/"
  },
  "ransomware_use": null,

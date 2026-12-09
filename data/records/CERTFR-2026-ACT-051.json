@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-09T21:33:01Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 15,
+ "priority_reasons": [
+  "published 2 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-07",
+  "retrieved_at": "2026-12-09T21:32:59Z",
+  "url": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-051/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-ACT-051",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-051/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Ce bulletin d'actualité du CERT-FR revient sur les vulnérabilités significatives de la semaine passée pour souligner leurs criticités. Il ne remplace pas l'analyse de l'ensemble des avis et alertes publiés par le CERT-FR dans le cadre d'une analyse de risques pour prioriser l'application des...",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "news",
+  "france"
+ ],
+ "title": "Bulletin d'actualité CERTFR-2026-ACT-051 (07 décembre 2026)"
+}
