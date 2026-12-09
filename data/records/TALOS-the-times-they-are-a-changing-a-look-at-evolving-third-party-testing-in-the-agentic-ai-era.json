@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-08T18:57:01Z"
+   "ts": "2026-12-09T03:54:51Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
- "priority": 15,
+ "priority": 10,
  "priority_reasons": [
-  "published 7 day(s) ago"
+  "published 8 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-12-01",
-  "retrieved_at": "2026-12-08T18:57:00Z",
+  "retrieved_at": "2026-12-09T03:54:49Z",
   "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/"
  },
  "ransomware_use": null,

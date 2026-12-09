@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-09T03:54:51Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 15,
+ "priority_reasons": [
+  "published 1 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "link-only",
+  "name": "cisco-talos",
+  "published": "2026-12-08",
+  "retrieved_at": "2026-12-09T03:54:49Z",
+  "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
+ },
+ "ransomware_use": null,
+ "rec_id": "TALOS-microsoft-patch-tuesday-for-december-2026",
+ "references": [
+  "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "publication",
+ "summary": "Research publication by Cisco Talos — follow the source link. Indexed bibliographic line only (copyrighted content).",
+ "summary_origin": "derived",
+ "tags": [
+  "talos",
+  "research",
+  "Patch Tuesday"
+ ],
+ "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities"
+}
