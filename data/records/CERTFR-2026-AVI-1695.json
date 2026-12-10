@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-10T23:21:08Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 15,
+ "priority_reasons": [
+  "published 1 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-09",
+  "retrieved_at": "2026-12-10T23:21:06Z",
+  "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1695/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-AVI-1695",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1695/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "De multiples vulnérabilités ont été découvertes dans GitLab. Certaines d'entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et une injection de code indirecte à distance (XSS).",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "advisory",
+  "france"
+ ],
+ "title": "Multiples vulnérabilités dans GitLab (09 décembre 2026)"
+}

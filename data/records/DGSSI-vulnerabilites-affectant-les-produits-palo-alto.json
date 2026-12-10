@@ -1,0 +1,52 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-10T23:21:08Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 25,
+ "priority_reasons": [
+  "published 0 day(s) ago",
+  "documented regional relevance: MA"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "dgssi-terms",
+  "name": "dgssi-ma",
+  "published": "2026-12-10",
+  "retrieved_at": "2026-12-10T23:21:08Z",
+  "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-affectant-les-produits-palo-alto"
+ },
+ "ransomware_use": null,
+ "rec_id": "DGSSI-vulnerabilites-affectant-les-produits-palo-alto",
+ "references": [
+  "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-affectant-les-produits-palo-alto",
+  "https://www.dgssi.gov.ma/fr/bulletins/"
+ ],
+ "region": [
+  "MA"
+ ],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Bulletin de sécurité publié par la DGSSI (Maroc) — suivre le lien source pour le détail complet.",
+ "summary_origin": "derived",
+ "tags": [
+  "dgssi",
+  "morocco",
+  "bulletin",
+  "fr"
+ ],
+ "title": "Vulnérabilités affectant les produits Palo Alto"
+}
