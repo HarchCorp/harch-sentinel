@@ -1,9 +1,9 @@
 {
- "total": 2461,
- "vulnerabilities": 2305,
- "exploited": 1815,
+ "total": 2510,
+ "vulnerabilities": 2353,
+ "exploited": 1821,
  "advisories": 136,
  "developments": 9,
- "publications": 11,
+ "publications": 12,
  "sources": 6
 }

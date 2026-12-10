@@ -10,14 +10,14 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-09T21:33:01Z"
+   "ts": "2026-12-10T07:53:04Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 25,
  "priority_reasons": [
-  "published 1 day(s) ago",
+  "published 2 day(s) ago",
   "documented regional relevance: MA"
  ],
  "products": [],
@@ -25,7 +25,7 @@
   "license_id": "dgssi-terms",
   "name": "dgssi-ma",
   "published": "2026-12-08",
-  "retrieved_at": "2026-12-09T21:33:01Z",
+  "retrieved_at": "2026-12-10T07:53:03Z",
   "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-dans-progress-whatsup-gold-0"
  },
  "ransomware_use": null,

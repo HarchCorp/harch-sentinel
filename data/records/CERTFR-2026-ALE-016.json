@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-09T21:33:01Z"
+   "ts": "2026-12-10T07:53:04Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 10,
  "priority_reasons": [
-  "published 21 day(s) ago"
+  "published 22 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "etalab-2.0",
   "name": "cert-fr",
   "published": "2026-11-18",
-  "retrieved_at": "2026-12-09T21:32:59Z",
+  "retrieved_at": "2026-12-10T07:53:01Z",
   "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-016/"
  },
  "ransomware_use": null,
