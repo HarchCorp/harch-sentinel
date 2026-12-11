@@ -10,14 +10,14 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-10T23:21:08Z"
+   "ts": "2026-12-11T09:24:48Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 25,
  "priority_reasons": [
-  "published 1 day(s) ago",
+  "published 2 day(s) ago",
   "documented regional relevance: MA"
  ],
  "products": [],
@@ -25,7 +25,7 @@
   "license_id": "dgssi-terms",
   "name": "dgssi-ma",
   "published": "2026-12-09",
-  "retrieved_at": "2026-12-10T23:21:08Z",
+  "retrieved_at": "2026-12-11T09:24:48Z",
   "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-critiques-dans-microsoft-office-patch-decembre-2026"
  },
  "ransomware_use": null,
