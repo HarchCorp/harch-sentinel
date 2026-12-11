@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-11T23:50:35Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 15,
+ "priority_reasons": [
+  "published 2 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-09",
+  "retrieved_at": "2026-12-11T23:50:33Z",
+  "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-ALE-020",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "[Mise à jour du 11 décembre 2026] Le 10 décembre 2026, Microsoft a publié un avis de sécurité, hors bande, pour indiquer que la vulnérabilité CVE-2026-105519 est activement exploitée. Celle-ci affecte le serveur IIS sur Windows et permet à un attaquant non authentifié de contourner des...",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "alert",
+  "france"
+ ],
+ "title": "[MàJ] Multiples vulnérabilités dans Microsoft .NET et Windows IIS (09 décembre 2026)"
+}
