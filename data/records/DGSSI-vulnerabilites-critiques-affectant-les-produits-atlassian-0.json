@@ -10,14 +10,14 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-15T14:21:50Z"
+   "ts": "2026-12-16T02:33:10Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 25,
  "priority_reasons": [
-  "published 4 day(s) ago",
+  "published 5 day(s) ago",
   "documented regional relevance: MA"
  ],
  "products": [],
@@ -25,7 +25,7 @@
   "license_id": "dgssi-terms",
   "name": "dgssi-ma",
   "published": "2026-12-11",
-  "retrieved_at": "2026-12-15T14:21:50Z",
+  "retrieved_at": "2026-12-16T02:33:10Z",
   "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-critiques-affectant-les-produits-atlassian-0"
  },
  "ransomware_use": null,
