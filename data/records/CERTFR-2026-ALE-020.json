@@ -10,7 +10,7 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-17T13:39:11Z"
+   "ts": "2026-12-17T22:25:19Z"
   }
  ],
  "kev_date_added": null,
@@ -24,7 +24,7 @@
   "license_id": "etalab-2.0",
   "name": "cert-fr",
   "published": "2026-12-09",
-  "retrieved_at": "2026-12-17T13:39:08Z",
+  "retrieved_at": "2026-12-17T22:25:17Z",
   "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/"
  },
  "ransomware_use": null,
@@ -36,7 +36,7 @@
  "remediation": null,
  "review_note": null,
  "rtype": "advisory",
- "summary": "[Mise à jour du 14 décembre 2026] Microsoft insiste sur le fait qu'un redémarrage de Windows (pas uniquement du serveur IIS) est nécessaire pour la prise en compte du correctif pour la vulnérabilité CVE-2026-105519 [3]. **[Mise à jour du 11 décembre 2026]** Le 10 décembre 2026, Microsoft a publié...",
+ "summary": "[Mise à jour du 17 décembre 2026] Microsoft confirme la présence d'un vers informatique exploitant la vulnérabilité CVE-2026-142748 (NemesIIS) [4]. Ce dernier scannant d'autres machines vulnérables et établissant un mécanisme de persistance sur la/les machine(s) impactée(s). L'éditeur propose un...",
  "summary_origin": "source",
  "tags": [
   "cert-fr",
