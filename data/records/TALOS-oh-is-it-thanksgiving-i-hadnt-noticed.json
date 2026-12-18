@@ -10,7 +10,7 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-18T13:13:10Z"
+   "ts": "2026-12-18T22:23:09Z"
   }
  ],
  "kev_date_added": null,
@@ -24,7 +24,7 @@
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-11-25",
-  "retrieved_at": "2026-12-18T13:12:53Z",
+  "retrieved_at": "2026-12-18T22:22:53Z",
   "url": "https://blog.talosintelligence.com/oh-is-it-thanksgiving-i-hadnt-noticed/"
  },
  "ransomware_use": null,
