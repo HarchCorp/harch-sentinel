@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-17T22:25:20Z"
+   "ts": "2026-12-18T13:13:10Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 15,
  "priority_reasons": [
-  "published 0 day(s) ago"
+  "published 1 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-12-17",
-  "retrieved_at": "2026-12-17T22:25:17Z",
+  "retrieved_at": "2026-12-18T13:12:53Z",
   "url": "https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/"
  },
  "ransomware_use": null,
