@@ -10,22 +10,14 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-17T22:25:20Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-18T13:13:10Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-18T22:23:09Z"
+   "ts": "2026-12-19T12:39:47Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 25,
  "priority_reasons": [
-  "published 1 day(s) ago",
+  "published 2 day(s) ago",
   "documented regional relevance: MA"
  ],
  "products": [],
@@ -33,7 +25,7 @@
   "license_id": "dgssi-terms",
   "name": "dgssi-ma",
   "published": "2026-12-17",
-  "retrieved_at": "2026-12-17T22:25:19Z",
+  "retrieved_at": "2026-12-19T12:39:46Z",
   "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilites-critiques-affectant-php-0"
  },
  "ransomware_use": null,

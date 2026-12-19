@@ -1,5 +1,3 @@
 {
- "limitations": [
-  "dgssi-ma: SourceUnavailable: https://www.dgssi.gov.ma/fr/bulletins/: URLError <urlopen error [Errno -3] Temporary failure in name resolution>"
- ]
+ "limitations": []
 }
