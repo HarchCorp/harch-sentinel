@@ -10,117 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-09T03:54:51Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-09T21:33:01Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-10T07:53:04Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-10T23:21:08Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-11T09:24:48Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-11T23:50:35Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-12T09:53:18Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-12T22:37:40Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-13T07:43:12Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-13T22:06:34Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-14T08:13:16Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-15T02:30:00Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-15T14:21:50Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-16T02:33:10Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-16T08:47:52Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-16T17:29:30Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-17T00:34:12Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-17T13:39:11Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-17T22:25:19Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-18T13:13:10Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-18T22:23:09Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-19T12:39:46Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-19T21:38:27Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-20T12:45:34Z"
-  },
-  {
-   "action": "published",
-   "ts": "2026-12-20T21:53:44Z"
+   "ts": "2026-12-21T15:58:33Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 10,
  "priority_reasons": [
-  "published 18 day(s) ago"
+  "published 19 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "etalab-2.0",
   "name": "cert-fr",
   "published": "2026-12-02",
-  "retrieved_at": "2026-12-09T03:54:48Z",
+  "retrieved_at": "2026-12-21T15:58:31Z",
   "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/"
  },
  "ransomware_use": null,
@@ -132,7 +36,7 @@
  "remediation": null,
  "review_note": null,
  "rtype": "advisory",
- "summary": "**[Mise à jour du 03 décembre 2026]** Le 02 décembre 2026, Mitel a publié un avis de sécurité concernant un risque critique. L'éditeur indique que des nouvelles vulnérabilités, sans identifiants CVE, affectant MiCollab et MiVoice Business Solution Virtual Instance sont activement exploitées. Dans...",
+ "summary": "**[Mise à jour du 21 décembre 2026]** Le 17 décembre 2026, Mitel a mis à jour son bulletin de sécurité MISA-2026-0015 dans lequel il mentionne les versions de correctif à appliquer aux logiciels vulnérables ainsi que les identifiants et le descriptif des vulnérabilités corrigées. L'éditeur...",
  "summary_origin": "source",
  "tags": [
   "cert-fr",

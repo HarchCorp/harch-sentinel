@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-20T21:53:44Z"
+   "ts": "2026-12-21T15:58:33Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 10,
  "priority_reasons": [
-  "published 25 day(s) ago"
+  "published 26 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "etalab-2.0",
   "name": "cert-fr",
   "published": "2026-11-25",
-  "retrieved_at": "2026-12-20T21:53:42Z",
+  "retrieved_at": "2026-12-21T15:58:31Z",
   "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1622/"
  },
  "ransomware_use": null,
