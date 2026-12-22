@@ -10,7 +10,7 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-22T14:29:28Z"
+   "ts": "2026-12-22T23:29:29Z"
   }
  ],
  "kev_date_added": null,
@@ -24,7 +24,7 @@
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-12-08",
-  "retrieved_at": "2026-12-22T14:29:26Z",
+  "retrieved_at": "2026-12-22T23:29:27Z",
   "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
  },
  "ransomware_use": null,
