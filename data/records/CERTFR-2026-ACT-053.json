@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-23T23:27:09Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 15,
+ "priority_reasons": [
+  "published 6 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-17",
+  "retrieved_at": "2026-12-23T23:27:06Z",
+  "url": "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-053/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-ACT-053",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-053/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Depuis plus de 26 ans, le CERT-FR publie sur son site des avis de sécurité, alertes et bulletins d’actualité destinés à informer des vulnérabilités affectant des logiciels utilisés par ses bénéficiaires. Le CERT-FR a ainsi suivi un nombre croissant de produits (plus de 600 actuellement) d’un...",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "news",
+  "france"
+ ],
+ "title": "Evolution des publications vulnérabilités du CERT-FR (17 décembre 2026)"
+}
