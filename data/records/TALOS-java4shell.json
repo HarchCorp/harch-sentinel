@@ -143,13 +143,17 @@
   {
    "action": "published",
    "ts": "2026-12-24T23:12:18Z"
+  },
+  {
+   "action": "published",
+   "ts": "2026-12-25T14:12:14Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 5,
  "priority_reasons": [
-  "published 36 day(s) ago"
+  "published 37 day(s) ago"
  ],
  "products": [],
  "provenance": {
