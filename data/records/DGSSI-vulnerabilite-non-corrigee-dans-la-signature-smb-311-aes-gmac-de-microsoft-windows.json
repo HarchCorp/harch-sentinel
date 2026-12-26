@@ -10,14 +10,14 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-25T23:10:12Z"
+   "ts": "2026-12-26T13:37:18Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 25,
  "priority_reasons": [
-  "published 1 day(s) ago",
+  "published 2 day(s) ago",
   "documented regional relevance: MA"
  ],
  "products": [],
@@ -25,7 +25,7 @@
   "license_id": "dgssi-terms",
   "name": "dgssi-ma",
   "published": "2026-12-24",
-  "retrieved_at": "2026-12-25T23:10:11Z",
+  "retrieved_at": "2026-12-26T13:37:18Z",
   "url": "https://www.dgssi.gov.ma/fr/bulletins/vulnerabilite-non-corrigee-dans-la-signature-smb-311-aes-gmac-de-microsoft-windows"
  },
  "ransomware_use": null,

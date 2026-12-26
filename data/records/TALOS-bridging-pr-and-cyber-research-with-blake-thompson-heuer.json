@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-25T23:10:12Z"
+   "ts": "2026-12-26T13:37:18Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 10,
  "priority_reasons": [
-  "published 9 day(s) ago"
+  "published 10 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-12-16",
-  "retrieved_at": "2026-12-25T23:10:10Z",
+  "retrieved_at": "2026-12-26T13:37:16Z",
   "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/"
  },
  "ransomware_use": null,
