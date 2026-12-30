@@ -10,21 +10,21 @@
  "history": [
   {
    "action": "published",
-   "ts": "2026-12-29T23:53:46Z"
+   "ts": "2026-12-30T14:38:29Z"
   }
  ],
  "kev_date_added": null,
  "kev_due": null,
  "priority": 10,
  "priority_reasons": [
-  "published 21 day(s) ago"
+  "published 22 day(s) ago"
  ],
  "products": [],
  "provenance": {
   "license_id": "link-only",
   "name": "cisco-talos",
   "published": "2026-12-08",
-  "retrieved_at": "2026-12-29T23:53:43Z",
+  "retrieved_at": "2026-12-30T14:38:27Z",
   "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
  },
  "ransomware_use": null,

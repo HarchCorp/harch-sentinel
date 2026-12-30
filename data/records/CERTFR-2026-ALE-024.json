@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-30T14:38:29Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "published 12 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-18",
+  "retrieved_at": "2026-12-30T14:38:27Z",
+  "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-ALE-024",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Le 17 décembre 2026, SonicWall a publié un avis de sécurité concernant la vulnérabilité CVE-2026-152654. Celle-ci permet à un attaquant distant non authentifié de contourner le mécanisme d'authentification de l'interface de programmation REST de la console de gestion des appareils Secure Mobile...",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "alert",
+  "france"
+ ],
+ "title": "Vulnérabilité dans Sonicwall Secure Mobile Access 1000 (18 décembre 2026)"
+}

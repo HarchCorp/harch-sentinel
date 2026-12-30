@@ -1,0 +1,47 @@
+{
+ "basis": [],
+ "classification": "source-confirmed",
+ "corroboration": [],
+ "cve": null,
+ "cvss": null,
+ "cvss_vector": null,
+ "cvss_version": null,
+ "exploited": false,
+ "history": [
+  {
+   "action": "published",
+   "ts": "2026-12-30T14:38:29Z"
+  }
+ ],
+ "kev_date_added": null,
+ "kev_due": null,
+ "priority": 10,
+ "priority_reasons": [
+  "published 12 day(s) ago"
+ ],
+ "products": [],
+ "provenance": {
+  "license_id": "etalab-2.0",
+  "name": "cert-fr",
+  "published": "2026-12-18",
+  "retrieved_at": "2026-12-30T14:38:27Z",
+  "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/"
+ },
+ "ransomware_use": null,
+ "rec_id": "CERTFR-2026-AVI-1746",
+ "references": [
+  "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/"
+ ],
+ "region": [],
+ "remediation": null,
+ "review_note": null,
+ "rtype": "advisory",
+ "summary": "Une vulnérabilité a été découverte dans le noyau Linux (DirtyWrap). Elle permet à un attaquant de provoquer une élévation de privilèges.",
+ "summary_origin": "source",
+ "tags": [
+  "cert-fr",
+  "advisory",
+  "france"
+ ],
+ "title": "Vulnérabilité dans le noyau Linux (DirtyWrap) (18 décembre 2026)"
+}
